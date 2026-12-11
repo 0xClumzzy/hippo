@@ -1,0 +1,34 @@
+id = "philosophy-free-will"
+title = "Free will and determinism"
+domain = "philosophy"
+difficulty = 2
+hours = 4
+hook = "You couldn't have chosen otherwise. Now what?"
+
+objectives = [
+  "Map compatibilism, incompatibilism, and determinism",
+  "Separate free will from moral responsibility",
+  "Argue both sides and pick a verdict"
+
+]
+resources = [
+  { kind = "read", title = "SEP - Free Will", url = "https://plato.stanford.edu/entries/freewill/" },
+  { kind = "read", title = "Dennett - Elbow Room" },
+  { kind = "paper", title = "Frankfurt - Alternate Possibilities and Moral Responsibility", url = "https://www.jstor.org/stable/2023833" }
+]
+
+challenge = """
+Write one page arguing for compatibilism and one page attacking it. End
+with the argument that survived best and the weakest point in your own
+position.
+"""
+
+checkpoints = [
+  "What's the difference between determinism and fatalism?",
+  "Does libertarian free will require a soul or just indeterminism?"
+]
+
+mastery = [
+  "Two steelmanned positions",
+  "A verdict with its weakest point stated"
+]

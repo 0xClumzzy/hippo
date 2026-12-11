@@ -1,0 +1,34 @@
+id = "quant-options"
+title = "Options pricing: Black-Scholes to Monte Carlo"
+domain = "quant"
+difficulty = 4
+hours = 6
+hook = "An option is a bet with a shape, and the shape has a price."
+
+objectives = [
+  "Derive the Black-Scholes price from no-arbitrage intuition",
+  "Price the same option by Monte Carlo",
+  "Compute and interpret the Greeks"
+]
+
+resources = [
+  { kind = "read", title = "Hull - Options, Futures and Other Derivatives" },
+  { kind = "code", title = "QuantLib", url = "https://www.quantlib.org/" },
+  { kind = "read", title = "Wilmott - Frequently Asked Questions in Quantitative Finance" }
+]
+
+challenge = """
+Price a European call with Black-Scholes and with Monte Carlo (GBM paths).
+Show the MC error shrinks as 1/sqrt(n), compute delta/gamma/vega, and back
+out implied volatility from one real quote.
+"""
+
+checkpoints = [
+  "What does risk-neutral pricing actually mean?",
+  "Why does implied volatility differ from realized volatility?"
+]
+
+mastery = [
+  "MC converges to the closed form within the standard error",
+  "Greeks computed and explained in one paragraph each"
+]

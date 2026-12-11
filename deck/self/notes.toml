@@ -1,0 +1,34 @@
+id = "self-notes"
+title = "A notes system that survives you"
+domain = "self"
+difficulty = 2
+hours = 4
+hook = "Notes are not storage. They're a conversation with your future self."
+
+objectives = [
+  "Write atomic, linked notes instead of a pile",
+  "Process ten existing notes",
+  "Build an index note that answers a question"
+]
+
+resources = [
+  { kind = "read", title = "Ahrens - How to Take Smart Notes" },
+  { kind = "read", title = "Zettelkasten.de - introduction", url = "https://zettelkasten.de/introduction/" },
+  { kind = "tool", title = "Obsidian docs", url = "https://help.obsidian.md/" }
+]
+
+challenge = """
+Take ten notes you already have. Rewrite them as atomic notes, link each to
+at least one other, then write one index note that answers a real question
+from them. If the index note is weak, that's the finding.
+"""
+
+checkpoints = [
+  "Literature note vs permanent note: what's the difference?",
+  "Why do links beat folders for retrieval?"
+]
+
+mastery = [
+  "Ten processed notes with links",
+  "One index note someone else could navigate"
+]

@@ -1,0 +1,34 @@
+id = "lowlevel-hashmap"
+title = "Write a hash map"
+domain = "lowlevel"
+difficulty = 3
+hours = 5
+hook = "Everything is a hash map if you squint."
+
+objectives = [
+  "Compare open addressing with chaining",
+  "Handle resizing and load factor",
+  "Measure how hash quality changes performance"
+
+]
+resources = [
+  { kind = "read", title = "Rust std HashMap docs", url = "https://doc.rust-lang.org/std/collections/struct.HashMap.html" },
+  { kind = "read", title = "CLRS ch. 11 - hash tables" },
+  { kind = "code", title = "aHash", url = "https://github.com/tkaitchuck/aHash" }
+]
+
+challenge = """
+Implement a hash map with open addressing and tombstones. Benchmark
+insert/lookup of 1M keys against std HashMap, then swap in a better hash
+function and show the difference in a table.
+"""
+
+checkpoints = [
+  "Why do deletions need tombstones?",
+  "What is clustering, and which probing scheme reduces it?"
+]
+
+mastery = [
+  "Map passes a real test suite",
+  "Benchmark table explaining the gap to std"
+]

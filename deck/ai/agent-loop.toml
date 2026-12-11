@@ -1,0 +1,34 @@
+id = "ai-agent-loop"
+title = "Build an agent loop from scratch"
+domain = "ai"
+difficulty = 3
+hours = 6
+hook = "An agent is a while loop with tools. Build one in 200 lines."
+
+prereqs = []
+
+objectives = [
+  "Explain the observe → think → act loop",
+  "Implement tool dispatch with a JSON schema",
+  "Handle context overflow by truncation",
+]
+
+resources = [
+  { kind = "paper", title = "ReAct: Synergizing Reasoning and Acting", url = "https://arxiv.org/abs/2210.03629" },
+  { kind = "code", title = "opencode source", url = "https://github.com/sst/opencode" },
+]
+
+challenge = """
+Write a minimal agent harness that can read files, run a shell command,
+and stop with a final answer. No framework.
+"""
+
+checkpoints = [
+  "Why is the agent loop a fixed point?",
+  "What breaks first when the context window fills?",
+]
+
+mastery = [
+  "Harness passes 5 scripted tasks",
+  "You can explain tool-schema validation without notes",
+]

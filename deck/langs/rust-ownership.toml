@@ -1,0 +1,34 @@
+id = "langs-rust-ownership"
+title = "Rust ownership from the borrow checker's side"
+domain = "langs"
+difficulty = 3
+hours = 5
+hook = "The borrow checker isn't angry at you. It's doing its job."
+
+objectives = [
+  "Explain move, borrow, and drop in terms of lifetimes",
+  "Implement a linked list three ways",
+  "Read borrow checker errors instead of fighting them"
+]
+
+resources = [
+  { kind = "read", title = "The Rust Book (ch. 4, 10)", url = "https://doc.rust-lang.org/book/" },
+  { kind = "read", title = "The Rustonomicon", url = "https://doc.rust-lang.org/nomicon/" },
+  { kind = "code", title = "Too Many Linked Lists", url = "https://rust-unofficial.github.io/too-many-lists/" }
+]
+
+challenge = """
+Implement a stack three ways: Box-based, Rc<RefCell<>>, and an arena.
+Keep an error log: every borrow checker complaint, what it meant, and how
+you fixed it. The log is the deliverable.
+"""
+
+checkpoints = [
+  "What's the difference between Rc and RefCell, and why do you need both?",
+  "When does a lifetime need to be named explicitly?"
+]
+
+mastery = [
+  "Three working implementations",
+  "An error log you can explain line by line"
+]

@@ -1,0 +1,33 @@
+id = "lowlevel-emulator"
+title = "Write a CHIP-8 emulator"
+domain = "lowlevel"
+difficulty = 3
+hours = 5
+hook = "A CPU is a switch statement with commitment issues."
+
+objectives = [
+  "Implement fetch-decode-execute",
+  "Map memory, registers, stack, and timers",
+  "Get real ROMs to render and respond to input"
+
+]
+resources = [
+  { kind = "read", title = "Write your own virtual machine (LC-3)", url = "https://justinmeiners.github.io/lc3-vm/" },
+  { kind = "read", title = "CHIP-8 technical reference", url = "https://chip-8.github.io/" }
+]
+
+challenge = """
+Build a CHIP-8 emulator in Rust: 35 opcodes, 64x32 display, keypad, delay
+and sound timers. Run Pong and Space Invaders. Write an opcode test ROM
+and make it pass.
+"""
+
+checkpoints = [
+  "Why does the program counter matter more than the ALU?",
+  "How do the 60 Hz timers interact with the CPU loop?"
+]
+
+mastery = [
+  "Two real ROMs playable",
+  "Opcode test ROM passes"
+]

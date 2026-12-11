@@ -1,0 +1,34 @@
+id = "quant-microstructure"
+title = "Market microstructure: where the money hides"
+domain = "quant"
+difficulty = 4
+hours = 6
+hook = "The spread is a toll booth, and someone is paying it."
+
+objectives = [
+  "Measure spread, depth, and order flow imbalance",
+  "Explain adverse selection for market makers",
+  "Estimate the price impact of a market order"
+]
+
+resources = [
+  { kind = "read", title = "Harris - Trading and Exchanges" },
+  { kind = "paper", title = "Kyle (1985) - Continuous auctions and insider trading", url = "https://www.jstor.org/stable/1913210" },
+  { kind = "tool", title = "Databento docs", url = "https://docs.databento.com/" }
+]
+
+challenge = """
+Take one day of tick data. Compute the average spread by hour, plot the
+depth, measure order flow imbalance, and estimate the impact of a market
+order as a function of size.
+"""
+
+checkpoints = [
+  "What is adverse selection for a market maker?",
+  "Maker vs taker economics: who pays the spread?"
+]
+
+mastery = [
+  "A notebook with spread, imbalance, and impact estimates",
+  "One paragraph: where would a naive strategy lose money?"
+]

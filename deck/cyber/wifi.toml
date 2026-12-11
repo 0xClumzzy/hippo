@@ -1,0 +1,34 @@
+id = "cyber-wifi"
+title = "WiFi pentesting"
+domain = "cyber"
+difficulty = 3
+hours = 5
+hook = "Radio is just Ethernet that doesn't respect walls."
+
+objectives = [
+  "Put an adapter in monitor mode and sniff traffic",
+  "Capture and crack a WPA2 handshake",
+  "Stand up an evil twin on an isolated network",
+]
+
+resources = [
+  { kind = "tool", title = "aircrack-ng suite", url = "https://www.aircrack-ng.org/" },
+  { kind = "tool", title = "hashcat", url = "https://hashcat.net/hashcat/" },
+  { kind = "read", title = "HackTricks - WiFi", url = "https://book.hacktricks.wiki/" },
+]
+
+challenge = """
+On your own AP: capture a WPA2 handshake with a deauth nudge, crack it with
+hashcat and a small wordlist, then stand up an evil twin with a captive
+portal on an isolated network. Only your own hardware.
+"""
+
+checkpoints = [
+  "What does a deauth actually accomplish during capture?",
+  "How does WPA3 and protected management frames change the game?",
+]
+
+mastery = [
+  "Handshake captured and cracked",
+  "One-page defense note (WPA3, PMF, password policy)",
+]

@@ -1,0 +1,34 @@
+id = "philosophy-mind"
+title = "Philosophy of mind: is the lights on?"
+domain = "philosophy"
+difficulty = 2
+hours = 4
+hook = "You are the only evidence you have, and you can't check it from outside."
+
+objectives = [
+  "State the hard problem of consciousness",
+  "Reconstruct the zombie argument",
+  "Steelman two opposing answers"
+]
+
+resources = [
+  { kind = "read", title = "SEP - Consciousness", url = "https://plato.stanford.edu/entries/consciousness/" },
+  { kind = "paper", title = "Nagel - What Is It Like to Be a Bat?", url = "https://www.sas.upenn.edu/~cavitch/pdf-library/Nagel_Bat.pdf" },
+  { kind = "read", title = "Chalmers - The Conscious Mind (excerpt)" }
+]
+
+challenge = """
+Write one page: the zombie argument for the hard problem, then attack it
+from two directions (illusionism, physicalism). Say which attack you find
+strongest and why.
+"""
+
+checkpoints = [
+  "What exactly is the hard problem?",
+  "What is qualia, and why does it resist measurement?"
+]
+
+mastery = [
+  "An essay that steelmans both sides",
+  "A clear statement of your own position and its weakest point"
+]

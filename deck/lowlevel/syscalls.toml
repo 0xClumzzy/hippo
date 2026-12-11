@@ -1,0 +1,34 @@
+id = "lowlevel-syscalls"
+title = "Syscalls from scratch"
+domain = "lowlevel"
+difficulty = 3
+hours = 5
+hook = "The kernel is a function call away, and the ABI is the fun part."
+
+objectives = [
+  "Explain the syscall ABI: registers, return values, errno",
+  "Write a file copy with raw open/read/write",
+  "Read strace output like a story",
+]
+
+resources = [
+  { kind = "tool", title = "syscall.sh", url = "https://syscall.sh/" },
+  { kind = "read", title = "Felix Cloutier x86 reference", url = "https://www.felixcloutier.com/x86/" },
+  { kind = "read", title = "strace man page", url = "https://man7.org/linux/man-pages/man1/strace.1.html" },
+]
+
+challenge = """
+Write a file copy in C using only open/read/write/close (no stdio), run it
+under strace, and annotate the trace line by line. Then do the same in Rust
+with std::os::unix::fs::FileExt and compare syscalls.
+"""
+
+checkpoints = [
+  "Which registers carry a syscall number and its arguments on x86-64?",
+  "Where does errno come from after a failing syscall?",
+]
+
+mastery = [
+  "Copy works on a binary file (compare checksums)",
+  "An annotated strace of both versions",
+]

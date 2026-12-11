@@ -1,0 +1,34 @@
+id = "lowlevel-debugger"
+title = "Write a Linux debugger"
+domain = "lowlevel"
+difficulty = 5
+hours = 8
+hook = "gdb is just ptrace with a nicer voice."
+
+objectives = [
+  "Use ptrace to trace, peek, and poke",
+  "Set breakpoints with int3",
+  "Read registers, step, and print a backtrace"
+
+]
+resources = [
+  { kind = "read", title = "Writing a Linux debugger (series)", url = "https://blog.tartanllama.xyz/writing-a-linux-debugger-setup/" },
+  { kind = "read", title = "ptrace(2)", url = "https://man7.org/linux/man-pages/man2/ptrace.2.html" },
+  { kind = "read", title = "DWARF debugging standard" }
+]
+
+challenge = """
+Write a mini-gdb: launch a program, set a breakpoint at a symbol, print
+registers, single-step, and print a backtrace. Stretch: read local
+variables through DWARF.
+"""
+
+checkpoints = [
+  "How does a software breakpoint actually work?",
+  "PTRACE_CONT vs PTRACE_SINGLESTEP: what changes?"
+]
+
+mastery = [
+  "Breakpoints, stepping, and backtrace all work",
+  "One bug found in a toy program using only your debugger"
+]

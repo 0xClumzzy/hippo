@@ -1,0 +1,33 @@
+id = "psychology-habits"
+title = "The habit loop, for real"
+domain = "psychology"
+difficulty = 2
+hours = 4
+hook = "You don't decide most of your day. You remember it."
+
+objectives = [
+  "Explain cue - routine - reward with the actual research",
+  "Design one habit around context, not willpower",
+  "Track it honestly for five days"
+]
+
+resources = [
+  { kind = "read", title = "Wendy Wood - Good Habits, Bad Habits" },
+  { kind = "paper", title = "Wood & Neal - A new look at habits", url = "https://www.researchgate.net/publication/6378067_A_New_Look_at_Habits_and_Habit-Goal_Interfaces" },
+]
+
+challenge = """
+Pick one habit you want. Write the cue, the routine, the reward, and the
+friction you'll remove. Track five days in one line per day. At the end,
+keep what worked and redesign what didn't.
+"""
+
+checkpoints = [
+  "Why is context a stronger cue than intention?",
+  "What does the evidence actually say about 21 days?",
+]
+
+mastery = [
+  "Five-day honest log",
+  "A revised design based on the log"
+]

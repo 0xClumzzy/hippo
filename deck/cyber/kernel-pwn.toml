@@ -1,0 +1,36 @@
+id = "cyber-kernel-pwn"
+title = "Kernel exploitation"
+domain = "cyber"
+difficulty = 5
+hours = 8
+hook = "Ring 0 doesn't check your pointers for you."
+
+prereqs = ["cyber-pwn-101", "cyber-heap-101"]
+
+objectives = [
+  "Understand the kernel attack surface: ioctl, UAF, OOB",
+  "Bypass SMEP/SMAP and KASLR",
+  "Escalate from a kernel bug to root in a VM"
+]
+
+resources = [
+  { kind = "code", title = "pwn.college - Kernel Exploitation", url = "https://pwn.college/" },
+  { kind = "read", title = "Breaking Bits - Linux kernel exploitation", url = "https://breaking-bits.gitbook.io/breaking-bits/exploit-development/linux-kernel-exploit-development" },
+  { kind = "tool", title = "pwndbg + QEMU debugging", url = "https://github.com/pwndbg/pwndbg" },
+]
+
+challenge = """
+In a QEMU VM with a vulnerable kernel module: find the bug, get a heap
+primitive, leak kernel base, and build a ROP chain to run commit_creds
+(init_cred) and return to userland as root.
+"""
+
+checkpoints = [
+  "Why is the kernel threat model different from a userspace binary?",
+  "What do SMEP and SMAP each prevent?"
+]
+
+mastery = [
+  "Root shell inside the VM",
+  "Writeup with the mitigation table and the fix"
+]

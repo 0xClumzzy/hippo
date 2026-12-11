@@ -1,0 +1,34 @@
+id = "cyber-network-fundamentals"
+title = "Networking for hackers"
+domain = "cyber"
+difficulty = 2
+hours = 4
+hook = "Every exploit is a packet that shouldn't have been allowed."
+
+objectives = [
+  "Read TCP/IP layers from a capture",
+  "Scan and fingerprint a host with nmap",
+  "Explain a handshake without notes"
+]
+
+resources = [
+  { kind = "tool", title = "Wireshark docs", url = "https://www.wireshark.org/docs/" },
+  { kind = "read", title = "Nmap book (free)", url = "https://nmap.org/book/" },
+  { kind = "read", title = "Kurose - Computer Networking: A Top-Down Approach" }
+]
+
+challenge = """
+Capture a full TCP handshake plus an HTTP request in Wireshark and annotate
+every packet. Then scan an intentionally vulnerable VM with nmap -sV and
+write the service map. Explain one service you didn't expect.
+"""
+
+checkpoints = [
+  "What does a SYN-ACK prove about the target?",
+  "What's the difference between -sS and -sT?"
+]
+
+mastery = [
+  "An annotated pcap",
+  "A service map with one surprise explained"
+]

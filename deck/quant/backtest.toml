@@ -1,0 +1,34 @@
+id = "quant-backtest"
+title = "Backtesting without lying to yourself"
+domain = "quant"
+difficulty = 3
+hours = 6
+hook = "Most strategies die in the gap between backtest and broker."
+
+objectives = [
+  "Avoid lookahead bias and survivorship bias",
+  "Include costs, slippage, and a random baseline",
+  "Split data walk-forward, not randomly",
+]
+
+resources = [
+  { kind = "read", title = "Lopez de Prado - Advances in Financial ML (backtest chapters)" },
+  { kind = "code", title = "vectorbt docs", url = "https://vectorbt.dev/" },
+  { kind = "tool", title = "Dukascopy historical data", url = "https://www.dukascopy.com/" },
+]
+
+challenge = """
+Backtest a moving-average crossover on EURUSD daily bars: transaction costs
+included, walk-forward split, and compared against random entries with the
+same trade count. Write down every assumption you made.
+"""
+
+checkpoints = [
+  "What is lookahead bias, and how does it sneak in?",
+  "Why does testing 50 strategies inflate your best Sharpe?",
+]
+
+mastery = [
+  "A report with costs, out-of-sample results, and a random baseline",
+  "An honest list of the assumptions that could be wrong",
+]

@@ -1,0 +1,34 @@
+id = "ai-mcp"
+title = "Build an MCP server"
+domain = "ai"
+difficulty = 3
+hours = 5
+hook = "Tools are how an agent touches the world. MCP is how tools plug in."
+
+objectives = [
+  "Explain MCP's primitives: tools, resources, prompts",
+  "Write a server exposing three tools",
+  "Wire it into an agent harness and test it"
+]
+
+resources = [
+  { kind = "read", title = "Model Context Protocol spec", url = "https://modelcontextprotocol.io/" },
+  { kind = "code", title = "MCP servers reference", url = "https://github.com/modelcontextprotocol/servers" },
+  { kind = "read", title = "opencode MCP docs", url = "https://opencode.ai/docs" }
+]
+
+challenge = """
+Write an MCP server (stdio) exposing three tools: search files, append a
+note, and read your hippo stats. Wire it into opencode and have an agent use
+all three in one session.
+"""
+
+checkpoints = [
+  "Tools vs resources vs prompts: what belongs where?",
+  "When do you use stdio transport instead of HTTP?"
+]
+
+mastery = [
+  "Server runs in opencode",
+  "All three tools exercised by an agent, with logs"
+]

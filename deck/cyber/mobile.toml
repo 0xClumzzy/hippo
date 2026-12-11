@@ -1,0 +1,35 @@
+id = "cyber-mobile"
+title = "Android app pentesting"
+domain = "cyber"
+difficulty = 4
+hours = 6
+hook = "The app is a zip file with trust issues."
+
+objectives = [
+  "Decompile an APK and read its manifest",
+  "Intercept traffic with mitmproxy",
+  "Hook a method with Frida"
+]
+
+resources = [
+  { kind = "read", title = "OWASP MASTG", url = "https://mas.owasp.org/MASTG/" },
+  { kind = "tool", title = "Frida", url = "https://frida.re/" },
+  { kind = "tool", title = "MobSF", url = "https://github.com/MobSF/Mobile-Security-Framework-MobSF" },
+  { kind = "code", title = "AndroGoat (vulnerable app)", url = "https://github.com/OWASP/AndroGoat" }
+]
+
+challenge = """
+Take a vulnerable open-source app (AndroGoat). Run MobSF static analysis,
+intercept traffic with mitmproxy, then defeat certificate pinning or hook
+one insecure method with Frida. Prove one vulnerability.
+"""
+
+checkpoints = [
+  "Why does certificate pinning break your proxy, and what are your options?",
+  "Static vs dynamic analysis on mobile: what does each miss?"
+]
+
+mastery = [
+  "One vulnerability with a PoC",
+  "A note on what a secure app would have done differently"
+]

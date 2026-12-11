@@ -1,0 +1,34 @@
+id = "ai-evals"
+title = "Write an eval harness"
+domain = "ai"
+difficulty = 3
+hours = 5
+hook = "A model is only as good as the tests you can't cheaply game."
+
+objectives = [
+  "Design tasks with deterministic scoring",
+  "Measure pass@1, cost, and variance",
+  "Know when an eval is flaky or meaningless",
+]
+
+resources = [
+  { kind = "code", title = "Inspect (UK AISI)", url = "https://inspect.aisi.org.uk/" },
+  { kind = "code", title = "EleutherAI lm-evaluation-harness", url = "https://github.com/EleutherAI/lm-evaluation-harness" },
+  { kind = "read", title = "OpenAI evals", url = "https://github.com/openai/evals" },
+]
+
+challenge = """
+Build a 10-task eval for an agent harness you use: file edit, shell command,
+grep, multi-step reasoning. Score deterministically, run each task 3 times,
+and report mean and spread plus token cost per run.
+"""
+
+checkpoints = [
+  "Why are LLM evals flaky even at temperature 0?",
+  "What's the difference between a harness and a benchmark?",
+]
+
+mastery = [
+  "Eval runs end to end",
+  "A results table with variance and cost",
+]

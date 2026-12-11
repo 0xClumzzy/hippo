@@ -1,0 +1,32 @@
+id = "cyber-heap-101"
+title = "Heap exploitation basics"
+domain = "cyber"
+difficulty = 4
+hours = 6
+hook = "malloc gives, free takes away, and use-after-free takes everything."
+
+objectives = [
+  "Map glibc's chunk metadata layout",
+  "Recognize overflow, use-after-free, and double-free primitives",
+  "Turn a primitive into a controlled write",
+]
+
+resources = [
+  { kind = "code", title = "how2heap", url = "https://github.com/shellphish/how2heap" },
+  { kind = "tool", title = "pwntools", url = "https://github.com/Gallopsled/pwntools" },
+]
+
+challenge = """
+Exploit a provided toy heap binary with a use-after-free. Get a shell.
+Then write the one-page writeup: primitive → leak → control.
+"""
+
+checkpoints = [
+  "What is tcache and why is it the first stop?",
+  "How do you leak libc from a heap bug?",
+]
+
+mastery = [
+  "Working exploit for the toy binary",
+  "You can explain tcache poisoning from memory",
+]

@@ -1,0 +1,34 @@
+id = "cyber-cloud"
+title = "Cloud security: AWS misconfigurations"
+domain = "cyber"
+difficulty = 3
+hours = 5
+hook = "The cloud's default settings are a pentest waiting to happen."
+
+objectives = [
+  "Read IAM policies and spot over-permission",
+  "Exploit a public S3 bucket and metadata SSRF",
+  "Write the impact in business terms"
+]
+
+resources = [
+  { kind = "code", title = "flaws.cloud", url = "http://flaws.cloud/" },
+  { kind = "code", title = "CloudGoat", url = "https://github.com/RhinoSecurityLabs/cloudgoat" },
+  { kind = "read", title = "AWS IAM policies docs", url = "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html" }
+]
+
+challenge = """
+Work through flaws.cloud levels 1-4, then run one CloudGoat scenario.
+For each finding: what was misconfigured, what could an attacker reach,
+and what is the one-line fix?
+"""
+
+checkpoints = [
+  "What's the difference between an IAM user and an IAM role?",
+  "Why is the EC2 metadata endpoint the classic SSRF target?"
+]
+
+mastery = [
+  "Four flaws.cloud levels solved",
+  "A findings report with fixes, not just screenshots"
+]

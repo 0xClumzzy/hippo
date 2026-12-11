@@ -1,0 +1,34 @@
+id = "langs-py-perf"
+title = "Why Python is slow (and how to measure)"
+domain = "langs"
+difficulty = 3
+hours = 5
+hook = "The profiler doesn't care about your feelings."
+
+objectives = [
+  "Read a cProfile flame output",
+  "Explain the GIL and when it matters",
+  "Measure a real speedup instead of guessing"
+
+]
+resources = [
+  { kind = "read", title = "CPython internals - bytecode", url = "https://tenthousandmeters.com/" },
+  { kind = "tool", title = "pyperformance", url = "https://github.com/python/pyperformance" },
+  { kind = "read", title = "dis module docs", url = "https://docs.python.org/3/library/dis.html" },
+]
+
+challenge = """
+Take a slow script (a log parser or text munger). Profile it with cProfile
+and line_profiler, fix the hot path, then push one more step with numpy or
+a small C/Rust extension. Report before/after with numbers.
+"""
+
+checkpoints = [
+  "Why does the GIL exist, and what does it not protect?",
+  "What does a bytecode trace show that timings don't?",
+]
+
+mastery = [
+  "5x speedup measured, not guessed",
+  "Annotated profile of the hot path",
+]

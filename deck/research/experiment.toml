@@ -1,0 +1,34 @@
+id = "research-experiment"
+title = "Design an experiment"
+domain = "research"
+difficulty = 3
+hours = 5
+hook = "If you can't state what would prove you wrong, you're not doing science."
+
+objectives = [
+  "Write a falsifiable hypothesis and a metric",
+  "Compute sample size with a power analysis",
+  "Commit to stopping rules before looking"
+]
+
+resources = [
+  { kind = "read", title = "Kohavi - Trustworthy Online Controlled Experiments" },
+  { kind = "read", title = "Evan Miller - how not to run an A/B test", url = "https://www.evanmiller.org/how-not-to-run-an-ab-test.html" },
+  { kind = "tool", title = "statsmodels power module", url = "https://www.statsmodels.org/" }
+]
+
+challenge = """
+Design an A/B test for a feature you'd ship: hypothesis, primary metric,
+power calculation, stopping rule. Then simulate 1000 experiments and
+analyze honestly - including what happens if you peek at the data daily.
+"""
+
+checkpoints = [
+  "Why is peeking at results worse than it feels?",
+  "What's the difference between statistical and practical significance?"
+]
+
+mastery = [
+  "A pre-registration doc written before analysis",
+  "A simulated analysis showing the peeking effect"
+]

@@ -1,0 +1,34 @@
+id = "misc-vim"
+title = "Vim as a language"
+domain = "misc"
+difficulty = 2
+hours = 4
+hook = "Vim is an editing language with a text editor attached."
+
+objectives = [
+  "Compose motions (nouns) with operators (verbs)",
+  "Use text objects and macros",
+  "Edit a real file without arrow keys"
+
+]
+resources = [
+  { kind = "tool", title = "vimtutor (built in: run vimtutor)", url = "https://www.vim.org/" },
+  { kind = "read", title = "Practical Vim (Neil)" },
+  { kind = "read", title = "Vim help (:help motion.txt)" }
+]
+
+challenge = """
+Finish vimtutor. Then edit a 500-line file using only diw, ci", dap, gg=G,
+. and one macro (qa ... q). Save a diff showing the work and list the ten
+commands you now use daily.
+"""
+
+checkpoints = [
+  "Why is 'delete inside word' a grammar and not a shortcut?",
+  "What does . repeat, exactly?"
+]
+
+mastery = [
+  "A real edit done without arrow keys",
+  "Ten commands with one-line explanations"
+]

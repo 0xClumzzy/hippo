@@ -1,0 +1,33 @@
+id = "lowlevel-bump-allocator"
+title = "Write a bump allocator"
+domain = "lowlevel"
+difficulty = 3
+hours = 5
+hook = "A pointer and an offset. That's it. That's the allocator."
+
+objectives = [
+  "Explain alignment and why it matters",
+  "Implement bump, reset, and a growable arena",
+  "Measure the cost of an allocation",
+]
+
+resources = [
+  { kind = "read", title = "Rust std::alloc docs", url = "https://doc.rust-lang.org/std/alloc/" },
+  { kind = "code", title = "bumpalo", url = "https://github.com/fitzgen/bumpalo" },
+]
+
+challenge = """
+Implement a bump allocator in Rust that implements GlobalAlloc over a static
+arena. Pass a few Vec/String allocations through it, then measure how fast it
+is against the system allocator.
+"""
+
+checkpoints = [
+  "Why does alignment turn into a rounding problem?",
+  "When is a bump allocator a bad idea?",
+]
+
+mastery = [
+  "Allocator compiles, runs, and passes a smoke test",
+  "You can explain the tradeoff vs malloc without notes",
+]

@@ -1,0 +1,33 @@
+id = "misc-git-archaeology"
+title = "Git archaeology"
+domain = "misc"
+difficulty = 2
+hours = 4
+hook = "Every repository is a crime scene with excellent records."
+
+objectives = [
+  "Find when a line appeared with pickaxe",
+  "Bisect a bug to its root commit",
+  "Recover a lost commit with reflog"
+]
+
+resources = [
+  { kind = "read", title = "Pro Git", url = "https://git-scm.com/book/en/v2" },
+  { kind = "read", title = "git log and bisect docs", url = "https://git-scm.com/docs" }
+]
+
+challenge = """
+In a real repo (or one you broke on purpose): use -S to find a line's
+origin, bisect a failing test to a commit, and recover a commit you
+'deleted' with reflog. Write the story in five lines.
+"""
+
+checkpoints = [
+  "What's the difference between reflog and log?",
+  "What does bisect need to work well?"
+]
+
+mastery = [
+  "A bisect run that lands on the root cause",
+  "A recovered lost commit"
+]

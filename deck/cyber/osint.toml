@@ -1,0 +1,34 @@
+id = "cyber-osint"
+title = "OSINT reconnaissance"
+domain = "cyber"
+difficulty = 2
+hours = 4
+hook = "The best vulnerability is a person who posted too much."
+
+objectives = [
+  "Use Google dorks and Shodan-style search operators",
+  "Map a public footprint with passive tools",
+  "Separate passive recon from active probing",
+]
+
+resources = [
+  { kind = "read", title = "OSINT Framework", url = "https://osintframework.com/" },
+  { kind = "code", title = "Sherlock", url = "https://github.com/sherlock-project/sherlock" },
+  { kind = "tool", title = "theHarvester", url = "https://github.com/laramies/theHarvester" },
+]
+
+challenge = """
+Pick a public figure or company (public info only, no contact, no
+harassment). Map what an attacker could infer from five tools, then write
+the defensive recommendations you'd give them.
+"""
+
+checkpoints = [
+  "What's the line between passive and active recon?",
+  "What makes Shodan different from Google?",
+]
+
+mastery = [
+  "A footprint map with sources",
+  "Defensive recommendations a person could act on",
+]

@@ -1,0 +1,34 @@
+id = "ai-interp"
+title = "Mechanistic interpretability: look inside"
+domain = "ai"
+difficulty = 5
+hours = 8
+hook = "The model has no comments. You write them yourself."
+
+objectives = [
+  "Explain residual stream and attention heads as operations",
+  "Find an induction head in a small model",
+  "Prove the head matters with ablation"
+]
+
+resources = [
+  { kind = "read", title = "Transformer Circuits thread", url = "https://transformer-circuits.pub/" },
+  { kind = "code", title = "TransformerLens", url = "https://github.com/TransformerLensOrg/TransformerLens" },
+  { kind = "read", title = "Neel Nanda - getting started in mech interp", url = "https://www.neelnanda.io/mechanistic-interpretability/getting-started" }
+]
+
+challenge = """
+Load a small transformer in TransformerLens. Use attention pattern analysis
+to find an induction head, then ablate it and measure the behavioral change
+on a repeated-token task. Write the notebook so a stranger can follow it.
+"""
+
+checkpoints = [
+  "What is an induction head, mechanically?",
+  "What does ablation actually prove - and what doesn't it?"
+]
+
+mastery = [
+  "A head identified with evidence, not a hunch",
+  "Ablation effect measured and explained"
+]

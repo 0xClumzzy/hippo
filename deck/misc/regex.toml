@@ -1,0 +1,33 @@
+id = "misc-regex"
+title = "Regex golf"
+domain = "misc"
+difficulty = 2
+hours = 4
+hook = "Now you have two problems - but one of them is solvable in one line."
+
+objectives = [
+  "Read and write non-trivial regex fluently",
+  "Understand backtracking and ReDoS",
+  "Know when to reach for a parser instead"
+]
+
+resources = [
+  { kind = "tool", title = "regex101", url = "https://regex101.com/" },
+  { kind = "tool", title = "Regex Golf", url = "https://alf.nu/RegexGolf" },
+  { kind = "read", title = "Mastering Regular Expressions (Friedl)" },
+]
+
+challenge = """
+Solve 10 regex golf puzzles, then write a log-parsing regex you actually
+use (nginx, sshd, or your own format) with test strings for the tricky cases.
+"""
+
+checkpoints = [
+  "Why can a short regex take exponential time?",
+  "When is a parser the right tool instead?"
+]
+
+mastery = [
+  "10 puzzles solved",
+  "One production-ready pattern with tests"
+]

@@ -1,0 +1,34 @@
+id = "langs-c-pitfalls"
+title = "C: the footguns"
+domain = "langs"
+difficulty = 3
+hours = 5
+hook = "C gives you a gun and calls it a feature."
+
+objectives = [
+  "Recognize undefined behavior on sight",
+  "Catch bugs with ASan and UBSan",
+  "Fix five classic memory bugs"
+]
+
+resources = [
+  { kind = "read", title = "Modern C (Gustedt)", url = "https://gustedt.gitlabpages.inria.fr/modern-c/" },
+  { kind = "read", title = "The C Programming Language (K&R)" },
+  { kind = "tool", title = "AddressSanitizer docs", url = "https://clang.llvm.org/docs/AddressSanitizer.html" }
+]
+
+challenge = """
+Write five small buggy programs: stack overflow, use-after-free, double
+free, uninitialized read, signed overflow. Prove each bug with ASan/UBSan,
+then fix it and show the sanitizer is quiet.
+"""
+
+checkpoints = [
+  "What makes UB 'undefined' - and why can the optimizer exploit it?",
+  "What kinds of bugs does ASan not catch?"
+]
+
+mastery = [
+  "All five bugs reproduced and fixed",
+  "A one-line rule of thumb per bug"
+]

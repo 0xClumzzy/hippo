@@ -1,0 +1,33 @@
+id = "langs-tiny-lua"
+title = "A tiny Lua interpreter"
+domain = "langs"
+difficulty = 5
+hours = 8
+hook = "Lua is small enough to fit in your head. Prove it."
+
+objectives = [
+  "Tokenize and parse a Lua subset",
+  "Build a tree-walking evaluator with environments",
+  "Add tables and closures",
+]
+
+resources = [
+  { kind = "read", title = "Crafting Interpreters", url = "https://craftinginterpreters.com/" },
+  { kind = "read", title = "The Lua reference manual", url = "https://www.lua.org/manual/5.4/" },
+]
+
+challenge = """
+Implement a tree-walking interpreter in Rust (or C) for: numbers, strings,
+local variables, if/while, functions, closures, and tables. Run a real Lua
+script when you're done.
+"""
+
+checkpoints = [
+  "Why do closures need environments to be heap-allocated?",
+  "What separates a parser from a tokenizer?",
+]
+
+mastery = [
+  "Runs 3 nontrivial Lua scripts",
+  "You can explain lexical scoping with a diagram",
+]

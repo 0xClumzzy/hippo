@@ -1,0 +1,35 @@
+id = "research-sources"
+title = "Find primary sources"
+domain = "research"
+difficulty = 2
+hours = 4
+hook = "The answer is in the third link, and it's a PDF from 1979."
+
+objectives = [
+  "Tell primary from secondary sources",
+  "Chain citations backwards and forwards",
+  "Know when a claim has no real source"
+
+]
+resources = [
+  { kind = "tool", title = "Connected Papers", url = "https://www.connectedpapers.com/" },
+  { kind = "tool", title = "Google Scholar", url = "https://scholar.google.com/" },
+  { kind = "tool", title = "Internet Archive", url = "https://archive.org/" },
+]
+
+challenge = """
+Take a strong claim from a blog post. Trace it to the primary source,
+check what the source actually says, and write down where the chain
+broke or held. Do it twice: once for a claim you believe, once for one
+you don't.
+"""
+
+checkpoints = [
+  "What makes a source primary?",
+  "What is citation chaining, and why does it find better papers than search?",
+]
+
+mastery = [
+  "Two traced claims with a citation map",
+  "One example where the chain broke",
+]

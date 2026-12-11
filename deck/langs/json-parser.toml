@@ -1,0 +1,34 @@
+id = "langs-json-parser"
+title = "Write a JSON parser"
+domain = "langs"
+difficulty = 2
+hours = 4
+hook = "JSON is five data types and a surprising number of edge cases."
+
+objectives = [
+  "Tokenize and parse recursively",
+  "Produce errors with line and column",
+  "Pass a hostile conformance suite"
+
+]
+resources = [
+  { kind = "read", title = "RFC 8259 - JSON", url = "https://www.rfc-editor.org/rfc/rfc8259" },
+  { kind = "code", title = "JSONTestSuite", url = "https://github.com/nst/JSONTestSuite" },
+  { kind = "code", title = "serde_json source", url = "https://github.com/serde-rs/json" }
+]
+
+challenge = """
+Hand-roll a JSON parser and pretty printer in Rust with no parser crates.
+Pass the y_ and n_ files of JSONTestSuite, then fuzz it with cargo-fuzz
+and fix every panic.
+"""
+
+checkpoints = [
+  "Which valid JSON number surprises people most?",
+  "Why do the y_ and n_ suites matter more than i_?"
+]
+
+mastery = [
+  "Strict conformance suite passes",
+  "Panic-free under a fuzzing run"
+]

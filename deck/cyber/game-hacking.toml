@@ -1,0 +1,34 @@
+id = "cyber-game-hacking"
+title = "Game hacking with Cheat Engine"
+domain = "cyber"
+difficulty = 3
+hours = 5
+hook = "Health is just an integer someone forgot to hide."
+
+objectives = [
+  "Scan and change process memory with Cheat Engine",
+  "Resolve a pointer chain that survives restarts",
+  "Write a small external trainer",
+]
+
+resources = [
+  { kind = "tool", title = "Cheat Engine", url = "https://www.cheatengine.org/" },
+  { kind = "read", title = "Guided Hacking - beginner concepts", url = "https://guidedhacking.com/" },
+]
+
+challenge = """
+In an offline single-player game (or AssaultCube), find your health value,
+build a stable pointer path, then write an external trainer that reads and
+writes the value from another process. Single-player only - anti-cheat
+bypassing is out of scope.
+"""
+
+checkpoints = [
+  "Why does the raw address change every launch?",
+  "What's the difference between a static and a dynamic address?",
+]
+
+mastery = [
+  "A pointer path that survives a restart",
+  "A working trainer you wrote yourself",
+]

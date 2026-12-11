@@ -1,0 +1,34 @@
+id = "langs-type-system"
+title = "Build a tiny type system"
+domain = "langs"
+difficulty = 4
+hours = 7
+hook = "A type checker is a theorem prover with better error messages."
+
+objectives = [
+  "Explain unification with types as terms",
+  "Implement Hindley-Milner inference",
+  "Produce type errors a human can read"
+]
+
+resources = [
+  { kind = "read", title = "Pierce - Types and Programming Languages" },
+  { kind = "read", title = "Crafting Interpreters", url = "https://craftinginterpreters.com/" },
+  { kind = "paper", title = "Damas & Milner - the original algorithm", url = "https://web.cs.wpi.edu/~cs4536/c12/milner-damas.pdf" }
+]
+
+challenge = """
+Extend a lambda calculus interpreter with let-polymorphism: infer types
+with unification, generalize at let, and print a readable error with the
+conflicting types. Test on classic programs (id, compose, a type error).
+"""
+
+checkpoints = [
+  "What is unification, in one sentence?",
+  "Why does let-polymorphism need generalization but lambda doesn't?"
+]
+
+mastery = [
+  "Inference passes a test suite",
+  "Error messages that name the expression and both types"
+]

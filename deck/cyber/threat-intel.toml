@@ -1,0 +1,34 @@
+id = "cyber-threat-intel"
+title = "Threat intelligence: from IOCs to actors"
+domain = "cyber"
+difficulty = 3
+hours = 5
+hook = "An indicator without context is just a weird string."
+
+objectives = [
+  "Map a malware family to MITRE ATT&CK",
+  "Build a MISP event with usable IOCs",
+  "Write an actor profile in one page"
+]
+
+resources = [
+  { kind = "read", title = "MITRE ATT&CK", url = "https://attack.mitre.org/" },
+  { kind = "tool", title = "Malpedia", url = "https://malpedia.caad.fkie.fraunhofer.de/" },
+  { kind = "tool", title = "MISP project", url = "https://www.misp-project.org/" }
+]
+
+challenge = """
+Pick a family from Malpedia. Read two reports, map its techniques to
+ATT&CK, build a MISP event with IOCs and context, and write the one-page
+profile: who, what, how, and what defenders should watch.
+"""
+
+checkpoints = [
+  "Tactical vs strategic intelligence: who consumes each?",
+  "What makes an IOC useful instead of noise?"
+]
+
+mastery = [
+  "An ATT&CK coverage map for the family",
+  "A MISP event someone else could act on"
+]

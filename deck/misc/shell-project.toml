@@ -1,0 +1,33 @@
+id = "misc-shell-project"
+title = "Build your own shell"
+domain = "misc"
+difficulty = 3
+hours = 5
+hook = "Your terminal already runs one. Write a smaller, ruder one."
+
+objectives = [
+  "fork, exec, and wait",
+  "Pipe and redirect",
+  "Builtins and basic job control"
+
+]
+resources = [
+  { kind = "read", title = "Tutorial - Write a Shell in C", url = "https://brennan.io/2015/01/16/write-a-shell-in-c/" },
+  { kind = "code", title = "Build Your Own Shell", url = "https://github.com/tokenrove/build-your-own-shell" }
+]
+
+challenge = """
+Write a shell in Rust or C: prompt, PATH lookup, pipes, <, >, >>, cd/exit
+builtins, and background jobs with &. Make `grep foo file | sort | wc -l`
+work, and handle ctrl-c without dying.
+"""
+
+checkpoints = [
+  "Why must cd be a builtin?",
+  "How does a pipe actually connect two processes?"
+]
+
+mastery = [
+  "A real pipeline works",
+  "Ctrl-C is handled gracefully"
+]

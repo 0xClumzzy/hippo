@@ -1,0 +1,34 @@
+id = "misc-shell"
+title = "Shell wizardry"
+domain = "misc"
+difficulty = 2
+hours = 4
+hook = "The terminal is a REPL for the whole operating system."
+
+objectives = [
+  "Chain pipelines with confidence",
+  "Use trap, xargs, and find without fear",
+  "Write a script someone else can read"
+]
+
+resources = [
+  { kind = "read", title = "The Linux Command Line (Shotts)", url = "https://linuxcommand.org/tlcl.php" },
+  { kind = "tool", title = "explainshell", url = "https://explainshell.com/" },
+  { kind = "tool", title = "shellcheck", url = "https://www.shellcheck.net/" },
+]
+
+challenge = """
+Build a script that ingests a log file, extracts the top 10 IPs with counts,
+flags any IP that also appears in an auth-failure block, and cleans up its
+temp files on exit with trap. Pass shellcheck.
+"""
+
+checkpoints = [
+  "xargs vs find -exec: when does each one win?",
+  "Why does quoting break in exactly the cases that hurt?"
+]
+
+mastery = [
+  "Script passes shellcheck",
+  "A README a stranger could follow"
+]

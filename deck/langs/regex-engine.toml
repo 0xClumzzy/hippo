@@ -1,0 +1,33 @@
+id = "langs-regex-engine"
+title = "Build a regex engine"
+domain = "langs"
+difficulty = 4
+hours = 7
+hook = "A regex engine is a tiny NFA interpreter with good marketing."
+
+objectives = [
+  "Parse regex into an AST",
+  "Implement Thompson NFA simulation",
+  "Compare with backtracking and explain ReDoS"
+
+]
+resources = [
+  { kind = "read", title = "Regular Expression Matching Can Be Simple And Fast", url = "https://swtch.com/~rsc/regexp/regexp1.html" },
+  { kind = "read", title = "Build Your Own Regular Expression Engines", url = "https://build-your-own.org/b2a/r0_intro" }
+]
+
+challenge = """
+Implement a regex engine with literals, ., *, +, ?, character classes, and
+groups - twice: backtracking and NFA simulation. Benchmark both on a
+catastrophic pattern and explain the gap.
+"""
+
+checkpoints = [
+  "Why is backtracking exponential on some patterns?",
+  "What makes the Thompson simulation linear?"
+]
+
+mastery = [
+  "Both engines pass the same test suite",
+  "A benchmark showing ReDoS in one and not the other"
+]

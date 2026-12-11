@@ -1,0 +1,34 @@
+id = "research-stats"
+title = "Statistics for skeptics"
+domain = "research"
+difficulty = 3
+hours = 5
+hook = "The p-value is not the probability that you're right."
+
+objectives = [
+  "Interpret p-values and confidence intervals correctly",
+  "Spot p-hacking and garden of forking paths",
+  "Bootstrap an interval instead of trusting a formula"
+]
+
+resources = [
+  { kind = "read", title = "Statistics Done Wrong", url = "https://www.statisticsdonewrong.com/" },
+  { kind = "tool", title = "Seeing Theory", url = "https://seeing-theory.brown.edu/" },
+  { kind = "read", title = "ASA statement on p-values", url = "https://www.tandfonline.com/doi/full/10.1080/00031305.2016.1154108" }
+]
+
+challenge = """
+Take a public dataset and a claim from a blog. Recompute the claim: find
+one thing you can support and one you can't. Report effect size,
+confidence interval (bootstrap), and what would change your mind.
+"""
+
+checkpoints = [
+  "What does a 95% CI actually mean?",
+  "How does multiple testing inflate false positives?"
+]
+
+mastery = [
+  "A short skeptical analysis with reproducible code",
+  "One claim retracted, one supported"
+]

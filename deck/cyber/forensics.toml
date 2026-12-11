@@ -1,0 +1,34 @@
+id = "cyber-forensics"
+title = "Digital forensics: triage a disk image"
+domain = "cyber"
+difficulty = 4
+hours = 6
+hook = "The attacker deleted it. The disk remembers."
+
+objectives = [
+  "Image and hash a drive without contaminating it",
+  "Build a filesystem timeline in Autopsy",
+  "Recover deleted artifacts and write findings",
+]
+
+resources = [
+  { kind = "tool", title = "Autopsy", url = "https://www.autopsy.com/" },
+  { kind = "tool", title = "Volatility 3", url = "https://github.com/volatilityfoundation/volatility3" },
+  { kind = "code", title = "CyberDefenders challenges", url = "https://cyberdefenders.org/" },
+]
+
+challenge = """
+Take a public forensic image from CyberDefenders. Verify its hash, build a
+timeline, recover deleted files, and answer: what happened, when, and as
+which user?
+"""
+
+checkpoints = [
+  "Why hash the image before you touch it?",
+  "What can memory analysis show that disk analysis can't?",
+]
+
+mastery = [
+  "A timeline with at least five findings",
+  "A short chain-of-custody note",
+]

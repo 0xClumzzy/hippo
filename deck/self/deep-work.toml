@@ -1,0 +1,32 @@
+id = "self-deep-work"
+title = "Design your deep work ritual"
+domain = "self"
+difficulty = 2
+hours = 4
+hook = "Focus is not a mood. It's a system with a start button."
+
+objectives = [
+  "Define what deep work means for you",
+  "Design a 2-hour block that survives contact with reality",
+  "Track and adjust for one week",
+]
+
+resources = [
+  { kind = "read", title = "Cal Newport - Deep Work (part 1)" },
+  { kind = "read", title = "Task switching costs", url = "https://en.wikipedia.org/wiki/Task_switching_(psychology)" },
+]
+
+challenge = """
+Write your ritual on one index card: when, where, what, how long, what's
+banned. Run it five days. Log the interruptions and fix the top two causes.
+"""
+
+checkpoints = [
+  "What is your biggest interruption source?",
+  "Why does a ritual beat willpower?",
+]
+
+mastery = [
+  "Five days of logged blocks",
+  "A revised card that you trust",
+]

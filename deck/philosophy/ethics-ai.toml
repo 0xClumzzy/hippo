@@ -1,0 +1,33 @@
+id = "philosophy-ethics-ai"
+title = "Ethics of autonomous systems"
+domain = "philosophy"
+difficulty = 2
+hours = 4
+hook = "A model that decides is a model that answers for it."
+
+objectives = [
+  "Explain the alignment problem without hand-waving",
+  "Distinguish accountability from responsibility",
+  "Argue the strongest version of the opposing view"
+]
+
+resources = [
+  { kind = "read", title = "SEP - Ethics of AI", url = "https://plato.stanford.edu/entries/ethics-ai/" },
+  { kind = "read", title = "Brian Christian - The Alignment Problem" },
+]
+
+challenge = """
+Pick one deployed system (recommendation, hiring screen, autonomous driving).
+Write a one-page stakeholder analysis: who benefits, who is harmed, who has
+agency, who is accountable. Then argue the strongest opposing position.
+"""
+
+checkpoints = [
+  "What's the alignment problem in one paragraph?",
+  "Why is 'the model decided' not an accountability answer?",
+]
+
+mastery = [
+  "One-page analysis that argues both sides fairly",
+  "A concrete policy suggestion you'd defend"
+]

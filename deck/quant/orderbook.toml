@@ -1,0 +1,33 @@
+id = "quant-orderbook"
+title = "Build a toy order book"
+domain = "quant"
+difficulty = 3
+hours = 6
+hook = "The market is a very loud priority queue."
+
+objectives = [
+  "Model bids, asks, and price-time priority",
+  "Match orders and produce trades",
+  "Replay a day of ticks and compute the spread",
+]
+
+resources = [
+  { kind = "read", title = "Order book overview", url = "https://en.wikipedia.org/wiki/Order_book" },
+  { kind = "read", title = "Limit order book microstructure notes", url = "https://en.wikipedia.org/wiki/Order_book_(trading)" },
+]
+
+challenge = """
+Write an order book engine in Rust that accepts limit orders, cancels, and
+market orders. Replay a CSV of ticks and print the top of book. Then plot the
+spread with gnuplot or a spreadsheet.
+"""
+
+checkpoints = [
+  "Why is a BTreeMap a decent price ladder?",
+  "What is price-time priority and why does it matter?",
+]
+
+mastery = [
+  "Engine replays a day of ticks without panicking",
+  "You can explain a crossing order from memory",
+]

@@ -1,0 +1,34 @@
+id = "quant-statarb"
+title = "Pairs trading and stat arb"
+domain = "quant"
+difficulty = 4
+hours = 7
+hook = "Find two things that should move together. Bet on them when they don't."
+
+objectives = [
+  "Test for cointegration, not just correlation",
+  "Build a z-score entry/exit rule",
+  "Walk-forward backtest with costs"
+
+]
+resources = [
+  { kind = "paper", title = "Gatev et al. - Pairs Trading", url = "https://www.nber.org/papers/w7032" },
+  { kind = "read", title = "Ernie Chan - Algorithmic Trading" },
+  { kind = "tool", title = "statsmodels cointegration tests", url = "https://www.statsmodels.org/" }
+]
+
+challenge = """
+Find three cointegrated pairs in a universe you know. Estimate half-life,
+trade the spread on z-score entries and exits, walk-forward test with costs,
+and compare against random pairs as a baseline.
+"""
+
+checkpoints = [
+  "Cointegration vs correlation: what's the difference?",
+  "What does the spread's half-life tell you about holding time?"
+]
+
+mastery = [
+  "Out-of-sample results with costs",
+  "An honest failure report for one pair"
+]

@@ -1,0 +1,34 @@
+id = "ai-agent-memory"
+title = "Agent memory: short and long term"
+domain = "ai"
+difficulty = 4
+hours = 6
+hook = "Context is RAM. Memory is disk. An agent needs both."
+
+objectives = [
+  "Separate working context from persistent memory",
+  "Implement summarization and compaction",
+  "Give the agent a recall tool over past sessions"
+]
+
+resources = [
+  { kind = "read", title = "Lilian Weng - LLM Powered Autonomous Agents", url = "https://lilianweng.github.io/posts/2023-06-23-agent/" },
+  { kind = "paper", title = "MemGPT", url = "https://arxiv.org/abs/2310.08560" },
+  { kind = "code", title = "Letta docs", url = "https://docs.letta.com/" }
+]
+
+challenge = """
+Extend your agent loop with: a rolling summary of old turns, a file-based
+long-term store, and a recall tool. Test on 10 multi-session tasks and
+compare success against the naive full-history version.
+"""
+
+checkpoints = [
+  "Why does stuffing full history fail, even with big context windows?",
+  "What should trigger compaction?"
+]
+
+mastery = [
+  "Multi-session tasks pass",
+  "Memory size bounded while success improved"
+]

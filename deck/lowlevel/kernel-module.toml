@@ -1,0 +1,34 @@
+id = "lowlevel-kernel-module"
+title = "Write a kernel module"
+domain = "lowlevel"
+difficulty = 5
+hours = 8
+hook = "One typo and the machine is gone. Snapshot first."
+
+objectives = [
+  "Write a char device with kbuild",
+  "Load and unload it in a QEMU VM",
+  "Read/write a device node from userspace"
+]
+
+resources = [
+  { kind = "read", title = "The Linux Kernel Module Programming Guide", url = "https://sysprog21.github.io/lkmpg/" },
+  { kind = "read", title = "Kernel docs", url = "https://docs.kernel.org/" },
+  { kind = "tool", title = "QEMU", url = "https://www.qemu.org/" }
+]
+
+challenge = """
+In a QEMU VM with a matching kernel headers package: build a char device
+module (kbuild), load it, create the /dev node, echo/read through it, and
+unload cleanly. Trigger a harmless WARN_ON and read the oops.
+"""
+
+checkpoints = [
+  "Why should you never test a module on your host kernel?",
+  "What does a kernel panic teach you that a userspace segfault doesn't?"
+]
+
+mastery = [
+  "Module loads, device works, unload is clean",
+  "One oops read and explained"
+]

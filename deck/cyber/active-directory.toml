@@ -1,0 +1,34 @@
+id = "cyber-active-directory"
+title = "Active Directory attack paths"
+domain = "cyber"
+difficulty = 4
+hours = 6
+hook = "AD is a graph, and the attacker just walks the shortest path."
+
+objectives = [
+  "Enumerate AD with BloodHound",
+  "Own a Kerberoastable account",
+  "Read an attack path from user to Domain Admin"
+]
+
+resources = [
+  { kind = "code", title = "GOAD - Game of Active Directory", url = "https://github.com/Orange-Cyberdefense/GOAD" },
+  { kind = "tool", title = "BloodHound", url = "https://github.com/SpecterOps/BloodHound" },
+  { kind = "code", title = "Impacket", url = "https://github.com/fortra/impacket" }
+]
+
+challenge = """
+Stand up a small AD lab (GOAD or two VMs). Enumerate with BloodHound,
+Kerberoast one service account, crack it, then follow the shortest path
+to Domain Admin and write the path as a graph.
+"""
+
+checkpoints = [
+  "What makes an account Kerberoastable?",
+  "What's a golden ticket and why is it so powerful?"
+]
+
+mastery = [
+  "Domain Admin in the lab",
+  "An attack path writeup with defensive fixes (tiering, gMSA, monitoring)"
+]

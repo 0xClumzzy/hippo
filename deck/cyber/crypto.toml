@@ -1,0 +1,33 @@
+id = "cyber-crypto"
+title = "Applied cryptography for hackers"
+domain = "cyber"
+difficulty = 3
+hours = 5
+hook = "Never roll your own crypto. Always break someone else's."
+
+objectives = [
+  "Attack XOR, ECB, and CBC modes in the right order",
+  "Implement a padding oracle",
+  "Crack real hashes with the right tool",
+]
+
+resources = [
+  { kind = "code", title = "CryptoHack", url = "https://cryptohack.org/" },
+  { kind = "code", title = "Cryptopals", url = "https://cryptopals.com/" },
+]
+
+challenge = """
+Finish Cryptopals sets 1 and 2, then attack a toy server with a padding
+oracle in your favorite language. Explain in one paragraph why the oracle
+turns one bit of feedback into full plaintext.
+"""
+
+checkpoints = [
+  "Why is ECB mode dangerous even without a key leak?",
+  "What is a nonce, and what breaks if you reuse one?",
+]
+
+mastery = [
+  "16 Cryptopals challenges solved",
+  "Working padding oracle demo",
+]

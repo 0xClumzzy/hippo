@@ -1,0 +1,34 @@
+id = "lowlevel-database"
+title = "Build a tiny database"
+domain = "lowlevel"
+difficulty = 5
+hours = 8
+hook = "A database is a log, an index, and a lot of opinions about durability."
+
+objectives = [
+  "Design a key-value store with a write-ahead log",
+  "Implement crash recovery",
+  "Add a simple index and a buffer pool"
+
+]
+resources = [
+  { kind = "read", title = "Build Your Own Database From Scratch", url = "https://build-your-own.org/database/" },
+  { kind = "watch", title = "CMU 15-445 database systems", url = "https://15445.courses.cs.cmu.edu/" },
+  { kind = "read", title = "SQLite file format", url = "https://www.sqlite.org/fileformat.html" }
+]
+
+challenge = """
+Build a KV store: put/get/delete, a WAL, and recovery after kill -9 in the
+middle of a write. Add a B-tree index and a small buffer pool. Prove
+durability with a crash test script.
+"""
+
+checkpoints = [
+  "Why write the WAL before touching the data file?",
+  "What does the buffer pool actually hide from you?"
+]
+
+mastery = [
+  "Survives kill -9 with correct data",
+  "A writeup on durability: what you guarantee and what you don't"
+]

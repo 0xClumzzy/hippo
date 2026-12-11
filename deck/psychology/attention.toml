@@ -1,0 +1,34 @@
+id = "psychology-attention"
+title = "Attention is a budget"
+domain = "psychology"
+difficulty = 2
+hours = 4
+hook = "You don't run out of time. You run out of attention."
+
+objectives = [
+  "Distinguish top-down from bottom-up attention",
+  "Explain attention residue",
+  "Measure your own attention and test one change"
+]
+
+resources = [
+  { kind = "read", title = "Gazzaley & Rosen - The Distracted Mind" },
+  { kind = "read", title = "Wu - The Attention Merchants" },
+  { kind = "paper", title = "Posner - orienting of attention", url = "https://www.sciencedirect.com/science/article/abs/pii/S0028393299000334" }
+]
+
+challenge = """
+Measure two days: screen time, focus blocks, interruptions logged with cause.
+Design one change (phone in another room, notification off, 90-minute block),
+test it for three days, and compare interruption counts.
+"""
+
+checkpoints = [
+  "Top-down vs bottom-up attention: an example of each?",
+  "What is attention residue after a context switch?"
+]
+
+mastery = [
+  "A measurement log, not a memory",
+  "One change tested with before/after numbers"
+]

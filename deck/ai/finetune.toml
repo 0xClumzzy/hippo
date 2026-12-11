@@ -1,0 +1,34 @@
+id = "ai-finetune"
+title = "Fine-tuning vs prompting"
+domain = "ai"
+difficulty = 4
+hours = 6
+hook = "Before you train anything, prove the prompt can't do it."
+
+objectives = [
+  "Explain LoRA: what rank actually controls",
+  "Fine-tune a small model on a narrow task",
+  "Compare against few-shot prompting on held-out data"
+]
+
+resources = [
+  { kind = "paper", title = "Hu et al. - LoRA", url = "https://arxiv.org/abs/2106.09685" },
+  { kind = "read", title = "Unsloth docs", url = "https://docs.unsloth.ai/" },
+  { kind = "code", title = "Hugging Face PEFT", url = "https://github.com/huggingface/peft" }
+]
+
+challenge = """
+Pick a narrow task (SQL from questions, commit message style, a format).
+Build 200 train / 20 held-out examples. Run a few-shot prompt baseline,
+then LoRA fine-tune a small model. Report accuracy and cost side by side.
+"""
+
+checkpoints = [
+  "What does the LoRA rank r control, and when is higher not better?",
+  "When is fine-tuning strictly worse than a good prompt?"
+]
+
+mastery = [
+  "A side-by-side eval table on held-out data",
+  "A written verdict: prompt, fine-tune, or both"
+]

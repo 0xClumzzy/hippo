@@ -1,0 +1,34 @@
+id = "langs-go-concurrency"
+title = "Go concurrency: channels and races"
+domain = "langs"
+difficulty = 3
+hours = 5
+hook = "Don't communicate by sharing memory. Share memory by communicating. Then find the race anyway."
+
+objectives = [
+  "Explain happens-before in Go's memory model",
+  "Build a worker pool with cancellation",
+  "Find and fix a data race with -race",
+]
+
+resources = [
+  { kind = "read", title = "The Go Programming Language (ch. 8-9)" },
+  { kind = "read", title = "Go memory model", url = "https://go.dev/ref/mem" },
+  { kind = "watch", title = "Rob Pike - concurrency patterns", url = "https://go.dev/talks/" },
+]
+
+challenge = """
+Write a worker pool with context cancellation and a bounded queue. Then
+introduce a race on purpose (shared counter without sync), prove it with
+go run -race, and fix it twice: once with a mutex, once with a channel.
+"""
+
+checkpoints = [
+  "Unbuffered vs buffered channel: when do they block?",
+  "When is a mutex simpler than a channel?",
+]
+
+mastery = [
+  "Race detector clean",
+  "A one-paragraph explanation of happens-before"
+]

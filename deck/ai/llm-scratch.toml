@@ -1,0 +1,34 @@
+id = "ai-llm-scratch"
+title = "Train an LLM from scratch"
+domain = "ai"
+difficulty = 5
+hours = 8
+hook = "You don't understand the model until you've trained a bad one."
+
+objectives = [
+  "Implement a BPE tokenizer",
+  "Assemble a transformer block and training loop",
+  "Sample, ablate, and measure loss"
+
+]
+resources = [
+  { kind = "watch", title = "Karpathy - Zero to Hero", url = "https://karpathy.ai/zero-to-hero.html" },
+  { kind = "code", title = "LLMs from Scratch", url = "https://github.com/rasbt/LLMs-from-scratch" },
+  { kind = "code", title = "nanoGPT", url = "https://github.com/karpathy/nanoGPT" }
+]
+
+challenge = """
+Train a small GPT on a corpus you choose (code, poetry, your chat logs). Implement
+BPE, train, sample, then ablate temperature and top-k and describe what each
+actually changes.
+"""
+
+checkpoints = [
+  "Why doesn't training loss go to zero?",
+  "What does temperature change mathematically?"
+]
+
+mastery = [
+  "Loss curve and samples that make sense",
+  "Ablation notes for temperature and top-k"
+]

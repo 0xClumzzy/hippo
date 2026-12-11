@@ -1,0 +1,34 @@
+id = "ai-rag"
+title = "Build RAG that doesn't hallucinate"
+domain = "ai"
+difficulty = 3
+hours = 5
+hook = "Retrieval is easy. Knowing whether retrieval worked is the job."
+
+objectives = [
+  "Chunk and embed a real corpus",
+  "Measure retrieval recall before and after reranking",
+  "Make answers cite their sources or say 'I don't know'"
+]
+
+resources = [
+  { kind = "paper", title = "Lewis et al. - Retrieval-Augmented Generation", url = "https://arxiv.org/abs/2005.11401" },
+  { kind = "read", title = "Anthropic - contextual retrieval", url = "https://www.anthropic.com/news/contextual-retrieval" },
+  { kind = "read", title = "MTEB leaderboard", url = "https://huggingface.co/spaces/mteb/leaderboard" }
+]
+
+challenge = """
+Build question answering over your own notes: chunk, embed, retrieve,
+rerank, answer with citations. Create 20 test questions and measure
+recall@5 before and after reranking. Refuse when retrieval is empty.
+"""
+
+checkpoints = [
+  "Why does chunking decide answer quality more than the model does?",
+  "When does RAG still hallucinate, even with perfect retrieval?"
+]
+
+mastery = [
+  "Recall measured, not vibes",
+  "Every answer cites a chunk or refuses"
+]

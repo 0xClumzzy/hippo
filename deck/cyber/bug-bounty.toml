@@ -1,0 +1,35 @@
+id = "cyber-bug-bounty"
+title = "Bug bounty methodology"
+domain = "cyber"
+difficulty = 3
+hours = 5
+hook = "Recon is 80% of the job. The bug is the easy part."
+
+objectives = [
+  "Read a program scope and rules of engagement",
+  "Map attack surface with subdomain recon",
+  "Test against the OWASP WSTG checklist",
+  "Write a report that gets triaged fast",
+]
+
+resources = [
+  { kind = "read", title = "OWASP Web Security Testing Guide", url = "https://owasp.org/www-project-web-security-testing-guide/" },
+  { kind = "code", title = "ProjectDiscovery tools", url = "https://github.com/projectdiscovery" },
+  { kind = "read", title = "HackerOne Hacktivity", url = "https://hackerone.com/hacktivity" },
+]
+
+challenge = """
+Pick a public program (or a lab target). Enumerate subdomains with subfinder
+and httpx, map the surface, test one endpoint against the WSTG checklist.
+Write the full report even if you find nothing - practice the negative case.
+"""
+
+checkpoints = [
+  "What makes a report get triaged in minutes instead of weeks?",
+  "Which findings are usually out of scope or duplicates?",
+]
+
+mastery = [
+  "A recon map of the target",
+  "One complete report, bug or no bug",
+]

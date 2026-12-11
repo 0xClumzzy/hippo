@@ -1,0 +1,33 @@
+id = "psychology-biases"
+title = "Debug your own brain"
+domain = "psychology"
+difficulty = 2
+hours = 4
+hook = "The bug is in the default settings, and the defaults are you."
+
+objectives = [
+  "Explain anchoring, availability, and confirmation bias",
+  "Design a decision checklist that resists them",
+  "Spot a bias in a real decision you made",
+]
+
+resources = [
+  { kind = "read", title = "Kahneman - Thinking, Fast and Slow (ch. 1-14)" },
+  { kind = "read", title = "Cognitive bias list", url = "https://en.wikipedia.org/wiki/Cognitive_bias" },
+]
+
+challenge = """
+Keep a bias log for a week: every decision over 10 minutes gets a line
+(bias suspected, evidence). Then run one decision through a written checklist
+and compare the outcome.
+"""
+
+checkpoints = [
+  "Why is availability bias cheap for the brain?",
+  "What makes a checklist actually work?",
+]
+
+mastery = [
+  "A week of bias log entries",
+  "A checklist you would actually reuse",
+]

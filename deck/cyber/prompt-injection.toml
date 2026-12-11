@@ -1,0 +1,35 @@
+id = "cyber-prompt-injection"
+title = "Prompt injection in AI systems"
+domain = "cyber"
+difficulty = 4
+hours = 6
+hook = "The model can't tell your instructions from the data it reads. That's the bug."
+
+objectives = [
+  "Distinguish direct from indirect injection",
+  "Build an exfiltration PoC through retrieved content",
+  "Know why filtering alone fails"
+
+]
+resources = [
+  { kind = "read", title = "OWASP Top 10 for LLM Apps", url = "https://genai.owasp.org/llm-top-10/" },
+  { kind = "read", title = "Simon Willison on prompt injection", url = "https://simonwillison.net/tags/prompt-injection/" },
+  { kind = "tool", title = "garak (LLM scanner)", url = "https://github.com/NVIDIA/garak" }
+]
+
+challenge = """
+Build a small RAG or agent app with a fake secret in context. Plant an
+indirect injection in a retrieved document that exfiltrates the secret
+(e.g. via a tool call). Then add one mitigation and show honestly how much
+it helps - and what still gets through.
+"""
+
+checkpoints = [
+  "Why can't you just filter 'ignore previous instructions'?",
+  "Where does least privilege actually help?"
+]
+
+mastery = [
+  "A working PoC",
+  "An honest mitigation writeup: what it stops, what it doesn't"
+]

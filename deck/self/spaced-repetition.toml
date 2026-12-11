@@ -1,0 +1,34 @@
+id = "self-spaced"
+title = "Build a spaced repetition system"
+domain = "self"
+difficulty = 2
+hours = 4
+hook = "Your memory has a garbage collector. You're the one who schedules it."
+
+objectives = [
+  "Explain why spacing beats cramming",
+  "Implement an SM-2 style scheduler",
+  "Run your own reviews for five days",
+]
+
+resources = [
+  { kind = "read", title = "SuperMemo - twenty rules of knowledge", url = "https://www.supermemo.com/en/blog/twenty-rules-of-formulating-knowledge" },
+  { kind = "read", title = "Anki manual - the algorithm", url = "https://docs.ankiweb.net/" },
+]
+
+challenge = """
+Write a small CLI scheduler (any language) over a plain-text card file:
+grade 0-5, update interval and ease factor, list what's due. Use it on 15
+real facts for five days, then compare recall to a control set you only
+read once.
+"""
+
+checkpoints = [
+  "Why does retrieval strengthen memory more than re-reading?",
+  "What does the ease factor actually control?",
+]
+
+mastery = [
+  "Scheduler works end to end",
+  "Five days of reviews and a recall comparison",
+]

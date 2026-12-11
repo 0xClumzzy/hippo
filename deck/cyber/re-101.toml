@@ -1,0 +1,34 @@
+id = "cyber-re-101"
+title = "Reverse engineering fundamentals"
+domain = "cyber"
+difficulty = 4
+hours = 6
+hook = "The binary won't lie to you. It can't."
+
+objectives = [
+  "Read x86-64 assembly well enough to follow a function",
+  "Navigate Ghidra: functions, xrefs, decompiler",
+  "Solve and patch a crackme",
+]
+
+resources = [
+  { kind = "tool", title = "Ghidra", url = "https://ghidra-sre.org/" },
+  { kind = "code", title = "crackmes.one", url = "https://crackmes.one/" },
+  { kind = "watch", title = "LiveOverflow reverse engineering playlist", url = "https://www.youtube.com/@LiveOverflow" },
+]
+
+challenge = """
+Solve three crackmes of increasing difficulty. For each one, write down
+where the input check lives, what it does to your input, and how you got
+there. Patch one binary so any input is accepted.
+"""
+
+checkpoints = [
+  "How do you find the check function from main?",
+  "What does a jump table look like in disassembly?",
+]
+
+mastery = [
+  "Three solved crackmes with notes",
+  "One patched binary that accepts anything",
+]

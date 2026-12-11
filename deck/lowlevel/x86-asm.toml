@@ -1,0 +1,34 @@
+id = "lowlevel-x86"
+title = "x86-64 assembly you can read"
+domain = "lowlevel"
+difficulty = 3
+hours = 5
+hook = "The compiler already wrote your code. Learn to read it."
+
+objectives = [
+  "Read a disassembly of a simple C function",
+  "Explain the calling convention with registers",
+  "See what -O2 does that -O0 didn't"
+]
+
+resources = [
+  { kind = "read", title = "Felix Cloutier x86 reference", url = "https://www.felixcloutier.com/x86/" },
+  { kind = "read", title = "Agner Fog - optimization manuals", url = "https://www.agner.org/optimize/" },
+  { kind = "read", title = "Programming from the Ground Up", url = "https://download.savannah.gnu.org/releases/pgubook/ProgrammingGroundUp-1-0-booksize.pdf" }
+]
+
+challenge = """
+Write a small C program with one function. Disassemble at -O0 and -O2,
+annotate every instruction, then write one function in inline asm and
+call it from C with tests.
+"""
+
+checkpoints = [
+  "How are arguments passed on x86-64 System V?",
+  "What did -O2 remove or transform, and why was it legal?"
+]
+
+mastery = [
+  "Annotated disassembly of both builds",
+  "Inline asm function with passing tests"
+]

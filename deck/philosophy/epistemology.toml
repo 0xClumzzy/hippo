@@ -1,0 +1,33 @@
+id = "philosophy-epistemology"
+title = "How do you know what you know?"
+domain = "philosophy"
+difficulty = 2
+hours = 4
+hook = "Your beliefs are cheap. Justification is the expensive part."
+
+objectives = [
+  "Distinguish knowledge from true belief",
+  "Explain JTB, Gettier cases, and reliabilism",
+  "Apply epistemic humility to a technical claim",
+]
+
+resources = [
+  { kind = "read", title = "Epistemology - Stanford Encyclopedia of Philosophy", url = "https://plato.stanford.edu/entries/epistemology/" },
+  { kind = "read", title = "The Gettier problem", url = "https://en.wikipedia.org/wiki/Gettier_problem" },
+]
+
+challenge = """
+Pick a strong claim you hold (about a language, a market, a model).
+Write: what would falsify it? What evidence do you actually have?
+Then try to construct a Gettier case against yourself.
+"""
+
+checkpoints = [
+  "Why doesn't justified true belief count as knowledge?",
+  "What is a defeater?",
+]
+
+mastery = [
+  "One-page note with a falsification plan",
+  "You can explain two theories of justification",
+]

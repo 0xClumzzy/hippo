@@ -1,0 +1,33 @@
+id = "research-paper"
+title = "Read a paper like a researcher"
+domain = "research"
+difficulty = 2
+hours = 4
+hook = "The abstract is marketing. The method section is the paper."
+
+objectives = [
+  "Use the three-pass method",
+  "Separate claims from evidence",
+  "Write a summary someone else could act on",
+]
+
+resources = [
+  { kind = "paper", title = "Keshav - How to Read a Paper", url = "https://web.stanford.edu/class/ee384m/Handouts/HowtoReadPaper.pdf" },
+  { kind = "read", title = "arXiv cs.LG recent", url = "https://arxiv.org/list/cs.LG/recent" },
+]
+
+challenge = """
+Pick a paper this week. Do all three passes: skim, read, then re-implement
+the key idea on paper. Write a half-page summary: claim, method, strongest
+evidence, weakest evidence, one open question.
+"""
+
+checkpoints = [
+  "What are the three passes for, and when do you stop?",
+  "What's a threat to validity in an empirical paper?",
+]
+
+mastery = [
+  "A half-page summary with a critique",
+  "One question you'd ask the authors",
+]

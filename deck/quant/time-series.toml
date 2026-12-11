@@ -1,0 +1,34 @@
+id = "quant-time-series"
+title = "Time series for markets: ARIMA to GARCH"
+domain = "quant"
+difficulty = 4
+hours = 6
+hook = "Markets aren't stationary. Their mistakes might be."
+
+objectives = [
+  "Test stationarity honestly",
+  "Fit ARIMA and fail with dignity",
+  "Model volatility clustering with GARCH"
+
+]
+resources = [
+  { kind = "read", title = "Tsay - Analysis of Financial Time Series" },
+  { kind = "tool", title = "statsmodels docs", url = "https://www.statsmodels.org/" },
+  { kind = "read", title = "Lopez de Prado - Advances in Financial ML (stationarity chapters)" }
+]
+
+challenge = """
+Fit ARIMA to daily returns and show why it barely helps. Then fit GARCH
+to squared returns, show volatility clustering, and compare out-of-sample
+vol forecasts against a rolling standard deviation.
+"""
+
+checkpoints = [
+  "Why do returns fail variance-based stationarity tests?",
+  "What does GARCH actually model?"
+]
+
+mastery = [
+  "Fitted models with honest conclusions",
+  "Forecast comparison table"
+]

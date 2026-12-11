@@ -1,0 +1,33 @@
+id = "lowlevel-bittorrent"
+title = "A BitTorrent client"
+domain = "lowlevel"
+difficulty = 4
+hours = 6
+hook = "The protocol that proved decentralization isn't a buzzword."
+
+objectives = [
+  "Encode and decode bencode",
+  "Announce to a tracker and read the peer list",
+  "Speak the peer wire protocol and verify a piece"
+
+]
+resources = [
+  { kind = "read", title = "BitTorrent spec (BEP 3)", url = "https://www.bittorrent.org/beps/bep_0003.html" },
+  { kind = "read", title = "Building a BitTorrent client from the ground up in Go", url = "https://blog.jse.li/posts/torrent/" }
+]
+
+challenge = """
+Write a client that parses a .torrent file, announces to a tracker,
+connects to one peer, downloads a single piece, and verifies its SHA-1.
+Seed it yourself with qBittorrent if you want a friendly peer.
+"""
+
+checkpoints = [
+  "Why is bencode order-sensitive for the info hash?",
+  "What exactly is the infohash?"
+]
+
+mastery = [
+  "One verified piece downloaded from a real peer",
+  "A short note on the handshake and bitfield"
+]
