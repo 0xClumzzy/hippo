@@ -1,13 +1,14 @@
 # hippo ♡
 
-> A deck of hard concepts. One card, 4-8 hours, then level up.
+> A deck of hard concepts. One card,larp 4-8 hours, then level up.
 
 A gamified learning system for people who live in a terminal. Every card is a
 single concept with a structured learning path: objectives, curated resources,
 one hands-on challenge, checkpoints, and a definition of "mastered".
 
-The deck is made of plain TOML files. No network, no accounts, no subscriptions.
+The deck is made of plain TOML files.No extra stuff.
 Just you, a random card, and a weekend.
+<img width="880" height="635" alt="image" src="https://github.com/user-attachments/assets/bd0b4edb-ec5c-47d3-b621-68b4d34469c2" />
 
 ## Install
 
