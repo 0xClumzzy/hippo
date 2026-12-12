@@ -122,7 +122,7 @@ pub fn warnings_stderr(warnings: &[String]) {
 pub fn card(card: &Card, state: &State) {
     println!();
     println!(
-        "  {} something warm first. here's your card.",
+        "  {} a cozy lil card just for you",
         paint(glyph::HEART, PINK)
     );
     println!();
@@ -186,18 +186,18 @@ pub fn card(card: &Card, state: &State) {
         println!();
     }
 
-    println!(" {} go at your own pace", paint(glyph::HEART, PINK));
+    println!(" {} chill out", paint(glyph::HEART, PINK));
     println!(
         "   {} {:<24} {}",
         dim("hippo start"),
         card.id,
-        dim("begin a session")
+        dim("lock in for a few hours")
     );
     println!(
         "   {} {:<24} {}",
         dim("hippo done "),
         card.id,
-        dim("mark complete")
+        dim("call it when you're ready")
     );
 }
 
@@ -224,6 +224,7 @@ fn frame(card: &Card, state: &State) -> Vec<String> {
         dim(&right)
     )];
     lines.push(row(""));
+    lines.push(row(""));
     lines.push(styled_row(&card.title, bold(&card.title)));
     let hook = truncate(&card.hook, WIDTH - 3);
     lines.push(styled_row(&hook, hook.clone()));
@@ -249,6 +250,7 @@ fn frame(card: &Card, state: &State) -> Vec<String> {
         }
         lines.push(styled_row(&visible, styled));
     }
+    lines.push(row(""));
     lines.push(format!("╰{}╯", "─".repeat(WIDTH - 2)));
     lines
 }
@@ -315,7 +317,7 @@ pub fn payoff(card: &Card, report: &DoneReport, state: &State) {
 
     println!();
     println!(
-        "  you're becoming dangerous. in a nice way. {}",
+        "  small wins count twin. {}",
         paint(glyph::HEART, PINK)
     );
 }
@@ -602,7 +604,7 @@ pub fn review(deck: &Deck, state: &State) {
     println!();
     if due.is_empty() {
         println!(
-            "  {} nothing due - the deck is resting",
+            "  {} nothing due · deck's chilling",
             paint(glyph::MOON, LAVENDER)
         );
         println!();
@@ -612,7 +614,7 @@ pub fn review(deck: &Deck, state: &State) {
 
     let noun = if due.len() == 1 { "card" } else { "cards" };
     println!(
-        "  {} {} {} due - a little refresh",
+        "  {} {} {} due - quick lil refresh",
         paint(glyph::FLOWER, PINK),
         due.len(),
         noun

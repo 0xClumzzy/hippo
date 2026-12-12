@@ -201,7 +201,8 @@ Domain accents are pastel variants of the same family (see MOCKUPS.md).
 ```
 
 Keys: `j/k` scroll, `d` draw, `enter` start/done, `l` deck browser,
-`s` stats, `q` quit.
+`s` stats, `q` quit. In Deck, `j/k` move within a page; `h/l` or arrow keys
+change pages. Thin page frames and rounded inner-card frames are intentional.
 
 ## Dependency policy
 

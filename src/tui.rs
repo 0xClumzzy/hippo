@@ -118,12 +118,25 @@ impl App {
                 KeyCode::Esc => self.screen = Screen::Home,
                 KeyCode::Char('q') => return false,
                 KeyCode::Char('j') | KeyCode::Down => {
-                    let max = self.deck.cards.len().saturating_sub(1);
-                    self.selection = (self.selection + 1).min(max);
+                    let len = self.deck.cards.len();
+                    if len > 0 {
+                        let page_size = deck_page_size();
+                        let page_start = (self.selection / page_size) * page_size;
+                        let page_end = (page_start + page_size).min(len) - 1;
+                        if self.selection < page_end {
+                            self.selection += 1;
+                        }
+                    }
                 }
                 KeyCode::Char('k') | KeyCode::Up => {
-                    self.selection = self.selection.saturating_sub(1);
+                    let page_size = deck_page_size();
+                    let page_start = (self.selection / page_size) * page_size;
+                    if self.selection > page_start {
+                        self.selection -= 1;
+                    }
                 }
+                KeyCode::Char('h') | KeyCode::Left => self.change_deck_page(false),
+                KeyCode::Char('l') | KeyCode::Right => self.change_deck_page(true),
                 KeyCode::Enter => {
                     if let Some(card) = self.deck.cards.get(self.selection) {
                         self.current = Some(card.clone());
@@ -207,18 +220,38 @@ impl App {
         }
     }
 
+    fn change_deck_page(&mut self, forward: bool) {
+        let len = self.deck.cards.len();
+        if len == 0 {
+            return;
+        }
+        let page_size = deck_page_size();
+        let page_count = len.div_ceil(page_size);
+        let last_page = page_count.saturating_sub(1);
+        let current_page = (self.selection / page_size).min(last_page);
+        let next_page = if forward {
+            (current_page + 1).min(last_page)
+        } else {
+            current_page.saturating_sub(1)
+        };
+        self.selection = next_page * page_size;
+    }
+
     // ------------------------------------------------------------------ render
 
     fn render(&self, out: &mut impl Write) -> io::Result<()> {
         let (cols, rows) = terminal::size().unwrap_or((80, 24));
         let width = cols as usize;
         let height = rows as usize;
+        let inner_width = width.saturating_sub(4);
+        let inner_height = height.saturating_sub(2);
         let lines = match self.screen {
-            Screen::Home => self.home(width, height),
-            Screen::Card => self.card_view(width, height),
-            Screen::Deck => self.deck_view(width, height),
-            Screen::Stats => self.stats_view(width, height),
+            Screen::Home => self.home(inner_width, inner_height),
+            Screen::Card => self.card_view(inner_width, inner_height),
+            Screen::Deck => self.deck_view(inner_width, inner_height),
+            Screen::Stats => self.stats_view(inner_width, inner_height),
         };
+        let lines = page_frame(lines, width, height);
 
         queue!(out, cursor::MoveTo(0, 0))?;
         for row in 0..height {
@@ -236,11 +269,12 @@ impl App {
     }
 
     fn home(&self, width: usize, height: usize) -> Vec<String> {
-        let mut lines = Vec::new();
-        lines.push(String::new());
-        lines.push(self.header(width));
-        lines.push(self.status_bar());
-        lines.push(String::new());
+        let mut lines = vec![
+            String::new(),
+            self.header(width),
+            self.status_bar(),
+            String::new(),
+        ];
 
         if let Some(card) = &self.current {
             let box_width = width.saturating_sub(12).min(56);
@@ -390,15 +424,28 @@ impl App {
         let mut lines = Vec::new();
         lines.push(String::new());
         lines.push(self.header(width));
+
+        let len = self.deck.cards.len();
+        let viewport = deck_page_capacity(height);
+        let page_count = len.div_ceil(viewport).max(1);
+        let current_page = (self.selection / viewport).min(page_count - 1);
+        let offset = current_page * viewport;
+        let showing_end = (offset + viewport).min(len);
+        let showing = if len == 0 {
+            "showing 0".to_string()
+        } else {
+            format!("showing {}-{}", offset + 1, showing_end)
+        };
         lines.push(format!(
-            " deck {} {} cards",
+            " deck {} {} cards · page {}/{} · {}",
             dim(glyph::DOT),
-            self.deck.cards.len()
+            len,
+            current_page + 1,
+            page_count,
+            showing
         ));
         lines.push(String::new());
 
-        let viewport = height.saturating_sub(6);
-        let offset = self.selection.saturating_sub(viewport.saturating_sub(1));
         for (index, card) in self
             .deck
             .cards
@@ -438,6 +485,7 @@ impl App {
         lines.push(String::new());
         lines.push(footer_keys(&[
             ("j/k", "move"),
+            ("h/l", "page"),
             ("↵", "open"),
             ("esc", "back"),
             ("q", "quit"),
@@ -558,6 +606,64 @@ impl App {
 
 // ------------------------------------------------------------------- widgets
 
+fn deck_page_size() -> usize {
+    let (_, rows) = terminal::size().unwrap_or((80, 24));
+    let inner_height = (rows as usize).saturating_sub(2);
+    deck_page_capacity(inner_height)
+}
+
+fn deck_page_capacity(height: usize) -> usize {
+    height.saturating_sub(6).max(1)
+}
+
+fn page_frame(lines: Vec<String>, width: usize, height: usize) -> Vec<String> {
+    if width < 8 || height < 4 {
+        return lines;
+    }
+
+    let inside_width = width - 4;
+    let inside_height = height - 2;
+    let inner_rule = "─".repeat(width - 2);
+    let mut framed = vec![format!("┌{inner_rule}┐")];
+
+    for line in lines.iter().take(inside_height) {
+        framed.push(format!("│ {} │", pad_to_width(line, inside_width)));
+    }
+
+    let blank = format!("│{}│", " ".repeat(width - 2));
+    while framed.len() + 1 < height {
+        framed.push(blank.clone());
+    }
+    framed.push(format!("└{inner_rule}┘"));
+    framed
+}
+
+fn pad_to_width(text: &str, width: usize) -> String {
+    let mut value = clip(text, width);
+    if value.contains('\x1b') {
+        value.push_str("\x1b[0m");
+    }
+    let visible = visible_width(&value);
+    format!("{value}{}", " ".repeat(width.saturating_sub(visible)))
+}
+
+fn visible_width(text: &str) -> usize {
+    let mut visible = 0;
+    let mut chars = text.chars();
+    while let Some(ch) = chars.next() {
+        if ch == '\x1b' {
+            for next in chars.by_ref() {
+                if next.is_ascii_alphabetic() {
+                    break;
+                }
+            }
+            continue;
+        }
+        visible += 1;
+    }
+    visible
+}
+
 fn hero_box(card: &Card, inner: usize) -> Vec<String> {
     let rarity = card.rarity();
     let left = format!("─ {} {} ", glyph::HEART, rarity.label());
@@ -577,15 +683,17 @@ fn hero_box(card: &Card, inner: usize) -> Vec<String> {
         dim(&right)
     ));
     lines.push(box_empty(inner));
+    lines.push(box_empty(inner));
     lines.push(box_text(inner, &bold(&card.title), &card.title));
     lines.push(box_empty(inner));
     if card.prereqs.is_empty() {
-        let text = format!("{}h · go at your own pace", card.hours);
+        let text = format!("{}h · chill out", card.hours);
         lines.push(box_text(inner, &dim(&text), &text));
     } else {
         let text = format!("prereq  {}", card.prereqs.join(", "));
         lines.push(box_text(inner, &text, &text));
     }
+    lines.push(box_empty(inner));
     lines.push(format!("╰{}╯", "─".repeat(inner)));
     lines
 }
@@ -656,4 +764,80 @@ fn clip(line: &str, width: usize) -> String {
         visible += 1;
     }
     out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn page_frame_draws_thin_matching_borders() {
+        let framed = page_frame(vec!["hello".to_string()], 20, 5);
+        assert_eq!(framed.len(), 5);
+        assert!(framed.first().unwrap().starts_with('┌'));
+        assert!(framed.last().unwrap().starts_with('└'));
+        assert!(framed[1].starts_with("│ hello"));
+        for line in framed {
+            assert_eq!(visible_width(&line), 20);
+        }
+    }
+
+    #[test]
+    fn visible_width_ignores_ansi_escape_sequences() {
+        assert_eq!(visible_width("\x1b[31mhello\x1b[0m"), 5);
+    }
+
+    #[test]
+    fn deck_paging_leaves_room_for_header_and_footer() {
+        assert_eq!(deck_page_capacity(10), 4);
+        assert_eq!(deck_page_capacity(1), 1);
+    }
+
+    #[test]
+    fn deck_pages_move_forward_back_and_stop_at_ends() {
+        let page_size = deck_page_size();
+        let mut app = App {
+            deck: Deck {
+                cards: (0..page_size + 1)
+                    .map(|index| test_card(&format!("ai-{index}")))
+                    .collect(),
+            },
+            state: State::default(),
+            screen: Screen::Deck,
+            current: None,
+            scroll: 0,
+            selection: 0,
+            message: None,
+            rng: Rng::seeded(1),
+            today: "2026-12-12".to_string(),
+        };
+
+        app.change_deck_page(true);
+        assert_eq!(app.selection, page_size);
+        app.change_deck_page(true);
+        assert_eq!(app.selection, page_size);
+        app.change_deck_page(false);
+        assert_eq!(app.selection, 0);
+        app.change_deck_page(false);
+        assert_eq!(app.selection, 0);
+    }
+
+    fn test_card(id: &str) -> Card {
+        Card {
+            id: id.to_string(),
+            title: id.to_string(),
+            domain: crate::card::Domain::Ai,
+            difficulty: 1,
+            hours: 4,
+            hook: String::new(),
+            prereqs: Vec::new(),
+            objectives: Vec::new(),
+            resources: Vec::new(),
+            challenge: String::new(),
+            checkpoints: Vec::new(),
+            mastery: Vec::new(),
+            boss: false,
+            second_domain: None,
+        }
+    }
 }
