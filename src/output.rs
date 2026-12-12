@@ -13,13 +13,109 @@ pub fn note(message: &str) {
     println!("  {}", dim(message));
 }
 
+pub fn card_note(card_id: &str, note_text: &str) {
+    println!();
+    println!("  {} notes · {}", paint(glyph::PENCIL, PINK), bold(card_id));
+    println!();
+    if note_text.trim().is_empty() {
+        println!("   {}", dim("no notes yet - `hippo note <id> your note`"));
+    } else {
+        for line in note_text.trim().lines() {
+            println!("   {line}");
+        }
+    }
+    println!();
+}
+
 pub fn error(message: &str) {
     eprintln!("  {} {}", paint(glyph::CROSS, ui::RED), message);
+}
+
+pub fn render_markdown(deck: &Deck, state: &State) -> String {
+    let mut out = String::new();
+    out.push_str("# hippo export\n\n");
+    out.push_str("Per-card notes and progress.\n\n");
+
+    let mut cards: Vec<&Card> = deck.cards.iter().collect();
+    cards.sort_by(|a, b| (a.domain.key(), a.id.clone()).cmp(&(b.domain.key(), b.id.clone())));
+
+    for card in cards {
+        let card_state = state.cards.get(&card.id);
+        let status = card_state.map(|entry| entry.status).unwrap_or_default();
+        let notes = card_state.map(|entry| entry.notes.as_str()).unwrap_or("");
+
+        out.push_str(&format!("## {}\n\n", card.title));
+        out.push_str(&format!("- **ID:** `{}`\n", card.id));
+        out.push_str(&format!("- **Domain:** {}\n", card.domain.key()));
+        if card.boss {
+            if let Some(second_domain) = card.second_domain {
+                out.push_str(&format!("- **Second domain:** {}\n", second_domain.key()));
+            }
+            out.push_str("- **Boss:** 8h capstone\n");
+        }
+        out.push_str(&format!("- **Status:** {}\n", status_label(status)));
+        out.push_str(&format!("- **Difficulty:** {}\n", card.difficulty));
+        out.push_str(&format!("- **Hours:** {}\n", card.hours));
+        out.push_str(&format!(
+            "- **Completed:** {}\n",
+            card_state
+                .and_then(|entry| entry.completed.as_deref())
+                .unwrap_or("—")
+        ));
+        out.push_str(&format!(
+            "- **Next review:** {}\n",
+            card_state
+                .and_then(|entry| entry.next_review.as_deref())
+                .unwrap_or("—")
+        ));
+        let review_interval = card_state
+            .map(|entry| entry.review_interval_days)
+            .unwrap_or_default();
+        if review_interval > 0 {
+            out.push_str(&format!("- **Review interval:** {review_interval} days\n"));
+        }
+        out.push_str(&format!(
+            "- **Draws:** {}\n",
+            card_state.map(|entry| entry.draws).unwrap_or_default()
+        ));
+        if let Some(last_drawn) = card_state.and_then(|entry| entry.last_drawn.as_deref()) {
+            out.push_str(&format!("- **Last drawn:** {last_drawn}\n"));
+        }
+        out.push_str("\n### Notes\n\n");
+        if notes.trim().is_empty() {
+            out.push_str("_No notes._\n\n");
+        } else {
+            out.push_str(notes.trim());
+            out.push_str("\n\n");
+        }
+    }
+
+    out
+}
+
+pub fn markdown(deck: &Deck, state: &State) {
+    print!("{}", render_markdown(deck, state));
+}
+
+pub fn status_label(status: Status) -> &'static str {
+    match status {
+        Status::Unseen => "unseen",
+        Status::Drawn => "drawn",
+        Status::Active => "active",
+        Status::Done => "done",
+        Status::Mastered => "mastered",
+    }
 }
 
 pub fn warnings(warnings: &[String]) {
     for warning in warnings {
         note(warning);
+    }
+}
+
+pub fn warnings_stderr(warnings: &[String]) {
+    for warning in warnings {
+        eprintln!("  {}", dim(warning));
     }
 }
 
@@ -77,6 +173,19 @@ pub fn card(card: &Card, state: &State) {
     }
     println!();
 
+    let user_notes = state
+        .cards
+        .get(&card.id)
+        .map(|card_state| card_state.notes.as_str())
+        .unwrap_or_default();
+    if !user_notes.trim().is_empty() {
+        section(glyph::PENCIL, "notes");
+        for line in user_notes.trim().lines() {
+            println!("   {line}");
+        }
+        println!();
+    }
+
     println!(" {} go at your own pace", paint(glyph::HEART, PINK));
     println!(
         "   {} {:<24} {}",
@@ -94,12 +203,17 @@ pub fn card(card: &Card, state: &State) {
 
 fn frame(card: &Card, state: &State) -> Vec<String> {
     let rarity = card.rarity();
-    let left = format!("─ {} {} ", glyph::HEART, rarity.label());
+    let kind = if card.boss { "boss" } else { rarity.label() };
+    let left = format!("─ {} {} ", glyph::HEART, kind);
+    let domain_label = match card.second_domain {
+        Some(second_domain) if card.boss => {
+            format!("{} + {}", card.domain.key(), second_domain.key())
+        }
+        _ => card.domain.key().to_string(),
+    };
     let right = format!(
         " {} · {}h · difficulty {} ",
-        card.domain.key(),
-        card.hours,
-        card.difficulty
+        domain_label, card.hours, card.difficulty
     );
     let fill = WIDTH.saturating_sub(2 + left.chars().count() + right.chars().count());
 
@@ -335,11 +449,109 @@ pub fn domains(deck: &Deck) {
     println!("  {}", dim("filter with: hippo --domain <key>"));
 }
 
+pub fn search(
+    deck: &Deck,
+    state: &State,
+    query: &str,
+    domain: Option<Domain>,
+    status: Option<&str>,
+    difficulty: Option<u8>,
+) {
+    let needle = query.trim().to_lowercase();
+    let terms: Vec<&str> = needle.split_whitespace().collect();
+    let mut cards: Vec<&Card> = deck
+        .cards
+        .iter()
+        .filter(|card| domain.is_none_or(|filter| card.domain == filter))
+        .filter(|card| difficulty.is_none_or(|filter| card.difficulty == filter))
+        .filter(|card| {
+            let card_state = state.cards.get(&card.id);
+            let card_status = card_state.map(|entry| entry.status).unwrap_or_default();
+            status.is_none_or(|filter| status_label(card_status) == filter)
+        })
+        .filter(|card| {
+            if terms.is_empty() {
+                return true;
+            }
+            let haystack = search_text(card);
+            terms.iter().all(|term| haystack.contains(term))
+        })
+        .collect();
+    cards.sort_by_key(|card| (card.domain.key(), card.id.clone()));
+
+    println!();
+    let noun = if cards.len() == 1 { "card" } else { "cards" };
+    println!("  {} · {} {noun}", paint("search", LAVENDER), cards.len());
+    if !query.trim().is_empty() {
+        println!("  {}", dim(&format!("query: {}", query.trim())));
+    }
+    println!();
+
+    for card in cards {
+        let card_state = state.cards.get(&card.id).map(|entry| entry.status);
+        let (marker, color) = match card_state {
+            Some(Status::Done) => ("[done]", MINT),
+            Some(Status::Mastered) => ("[master]", MINT),
+            Some(Status::Active) => ("[active]", BUTTER),
+            Some(Status::Drawn) => ("[seen]", LAVENDER),
+            _ => ("[ ]", (150, 150, 160)),
+        };
+        let rarity = card.rarity();
+        println!(
+            "  {} {:<24} {:<32} {:>2}h  {}",
+            paint(&format!("{marker:<8}"), color),
+            card.id,
+            truncate(&card.title, 32),
+            card.hours,
+            paint(rarity.label(), rarity.color())
+        );
+    }
+}
+
+fn search_text(card: &Card) -> String {
+    let mut text = format!(
+        "{} {} {} {} {}",
+        card.id,
+        card.title,
+        card.domain.key(),
+        card.hook,
+        card.challenge
+    );
+    if card.boss {
+        text.push_str(" boss capstone");
+    }
+    if let Some(second_domain) = card.second_domain {
+        text.push(' ');
+        text.push_str(second_domain.key());
+    }
+    for objective in &card.objectives {
+        text.push(' ');
+        text.push_str(objective);
+    }
+    for checkpoint in &card.checkpoints {
+        text.push(' ');
+        text.push_str(checkpoint);
+    }
+    for mastery in &card.mastery {
+        text.push(' ');
+        text.push_str(mastery);
+    }
+    for resource in &card.resources {
+        text.push(' ');
+        text.push_str(&resource.title);
+        if let Some(url) = &resource.url {
+            text.push(' ');
+            text.push_str(url);
+        }
+    }
+    text.to_lowercase()
+}
+
 pub fn list(deck: &Deck, state: &State, domain: Option<Domain>) {
     let mut cards: Vec<&Card> = deck
         .cards
         .iter()
-        .filter(|card| domain.map_or(true, |filter| card.domain == filter))
+        .filter(|card| domain.is_none_or(|filter| card.domain == filter))
         .collect();
     cards.sort_by_key(|card| (card.domain.key(), card.id.clone()));
 
@@ -440,7 +652,7 @@ pub fn started(card: &Card) {
     println!("  when it's done: {} {}", dim("hippo done"), card.id);
 }
 
-fn bar(fraction: f64, width: usize, color: (u8, u8, u8)) -> String {
+pub(crate) fn bar(fraction: f64, width: usize, color: (u8, u8, u8)) -> String {
     let fraction = fraction.clamp(0.0, 1.0);
     let filled = ((fraction * width as f64).round() as usize).min(width);
     format!(
@@ -450,12 +662,69 @@ fn bar(fraction: f64, width: usize, color: (u8, u8, u8)) -> String {
     )
 }
 
-fn truncate(text: &str, width: usize) -> String {
+pub(crate) fn truncate(text: &str, width: usize) -> String {
     if text.chars().count() <= width {
         text.to_string()
     } else {
         let mut out: String = text.chars().take(width.saturating_sub(1)).collect();
         out.push('…');
         out
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::card::{Domain, Resource, ResourceKind};
+
+    fn sample_card() -> Card {
+        Card {
+            id: "ai-export".to_string(),
+            title: "Export this card".to_string(),
+            domain: Domain::Ai,
+            difficulty: 3,
+            hours: 4,
+            hook: "Export.".to_string(),
+            prereqs: Vec::new(),
+            objectives: vec!["Keep notes".to_string()],
+            resources: vec![Resource {
+                kind: ResourceKind::Read,
+                title: "Read".to_string(),
+                url: None,
+            }],
+            challenge: "Build.".to_string(),
+            checkpoints: vec!["Check".to_string()],
+            mastery: vec!["Master".to_string()],
+            boss: false,
+            second_domain: None,
+        }
+    }
+
+    #[test]
+    fn markdown_export_includes_progress_and_notes() {
+        let card = sample_card();
+        let card_id = card.id.clone();
+        let deck = Deck { cards: vec![card] };
+        let mut state = State::default();
+        let card_state = crate::state::CardState {
+            status: Status::Done,
+            completed: Some("2026-12-12".to_string()),
+            next_review: Some("2026-12-15".to_string()),
+            review_interval_days: 3,
+            draws: 2,
+            notes: "A **markdown** note.".to_string(),
+            ..Default::default()
+        };
+        state.cards.insert(card_id, card_state);
+
+        let markdown = render_markdown(&deck, &state);
+        assert!(markdown.contains("# hippo export"));
+        assert!(markdown.contains("## Export this card"));
+        assert!(markdown.contains("- **Status:** done"));
+        assert!(markdown.contains("- **Completed:** 2026-12-12"));
+        assert!(markdown.contains("- **Next review:** 2026-12-15"));
+        assert!(markdown.contains("- **Review interval:** 3 days"));
+        assert!(markdown.contains("- **Draws:** 2"));
+        assert!(markdown.contains("A **markdown** note."));
     }
 }

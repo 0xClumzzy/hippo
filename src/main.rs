@@ -1,5 +1,6 @@
 mod card;
 mod cli;
+mod completions;
 mod date;
 mod deck;
 mod draw;
@@ -7,6 +8,7 @@ mod game;
 mod output;
 mod rng;
 mod state;
+mod tui;
 mod ui;
 
 use std::process::ExitCode;
@@ -94,15 +96,55 @@ fn run(command: cli::Command) -> Result<(), String> {
 
             let (mut state, warnings) = state::State::load();
             output::warnings(&warnings);
-            if let Some(existing) = state.cards.get(&card.id) {
-                if matches!(existing.status, state::Status::Done | state::Status::Mastered) {
-                    output::note("☾ already done - it'll come back for review");
-                    return Ok(());
+            let report = game::register_done(&mut state, card, &today, &deck);
+            state
+                .save()
+                .map_err(|err| format!("could not save state: {err}"))?;
+            output::payoff(card, &report, &state);
+            Ok(())
+        }
+
+        cli::Command::Note { id, action } => {
+            let (deck, warnings) = deck::Deck::load();
+            output::warnings(&warnings);
+            let card = resolve_card(&deck, &id)?;
+            let card_id = card.id.clone();
+
+            match action {
+                cli::NoteAction::Show => {
+                    let (state, warnings) = state::State::load();
+                    output::warnings(&warnings);
+                    let note_text = state
+                        .cards
+                        .get(&card_id)
+                        .map(|card_state| card_state.notes.as_str())
+                        .unwrap_or_default();
+                    output::card_note(&card_id, note_text);
+                }
+                action => {
+                    let (mut state, warnings) = state::State::load();
+                    output::warnings(&warnings);
+                    let note_text = {
+                        let entry = state.cards.entry(card_id.clone()).or_default();
+                        match action {
+                            cli::NoteAction::Set(text) => entry.notes = text,
+                            cli::NoteAction::Append(text) => {
+                                if !entry.notes.trim().is_empty() {
+                                    entry.notes.push('\n');
+                                }
+                                entry.notes.push_str(&text);
+                            }
+                            cli::NoteAction::Clear => entry.notes.clear(),
+                            cli::NoteAction::Show => unreachable!(),
+                        }
+                        entry.notes.clone()
+                    };
+                    state
+                        .save()
+                        .map_err(|err| format!("could not save state: {err}"))?;
+                    output::card_note(&card_id, &note_text);
                 }
             }
-            let report = game::register_done(&mut state, card, &today, &deck);
-            state.save().map_err(|err| format!("could not save state: {err}"))?;
-            output::payoff(card, &report, &state);
             Ok(())
         }
 
@@ -112,6 +154,51 @@ fn run(command: cli::Command) -> Result<(), String> {
             let (state, warnings) = state::State::load();
             output::warnings(&warnings);
             output::review(&deck, &state);
+            Ok(())
+        }
+
+        cli::Command::ExportMarkdown => {
+            let (deck, warnings) = deck::Deck::load();
+            output::warnings_stderr(&warnings);
+            let (state, warnings) = state::State::load();
+            output::warnings_stderr(&warnings);
+            output::markdown(&deck, &state);
+            Ok(())
+        }
+
+        cli::Command::Search {
+            query,
+            domain,
+            status,
+            difficulty,
+        } => {
+            let (deck, warnings) = deck::Deck::load();
+            output::warnings(&warnings);
+            let (state, warnings) = state::State::load();
+            output::warnings(&warnings);
+            output::search(
+                &deck,
+                &state,
+                &query,
+                domain,
+                status.map(cli::SearchStatus::key),
+                difficulty,
+            );
+            Ok(())
+        }
+
+        cli::Command::Completions { shell } => {
+            print!("{}", completions::render(shell));
+            Ok(())
+        }
+
+        cli::Command::CompleteCardIds => {
+            let (deck, _warnings) = deck::Deck::load();
+            let mut ids: Vec<&str> = deck.cards.iter().map(|card| card.id.as_str()).collect();
+            ids.sort_unstable();
+            for id in ids {
+                println!("{id}");
+            }
             Ok(())
         }
 
@@ -130,6 +217,8 @@ fn run(command: cli::Command) -> Result<(), String> {
             output::domains(&deck);
             Ok(())
         }
+
+        cli::Command::Tui => tui::run(),
 
         cli::Command::Stats => {
             let (deck, warnings) = deck::Deck::load();

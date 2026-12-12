@@ -1,0 +1,45 @@
+id = "ai-security-agent-boss"
+title = "Boss: Build a Secure Tool-Using Agent"
+domain = "ai"
+second_domain = "cyber"
+boss = true
+difficulty = 5
+hours = 8
+hook = "Combine agent reliability with adversarial security: build an agent that can use tools without becoming an attack path."
+
+prereqs = ["ai-agent-loop", "cyber-threat-modeling"]
+
+objectives = [
+  "Design least-privilege tool permissions and an explicit confirmation boundary",
+  "Model prompt injection, data exfiltration, and unsafe tool-call attacks",
+  "Add guardrails, audit logs, rollback, and adversarial evaluations",
+  "Explain trust boundaries across model output, retrieved data, tools, and users",
+]
+
+resources = [
+  { kind = "read", title = "OWASP Top 10 for LLM Applications" },
+  { kind = "read", title = "MITRE ATLAS" },
+  { kind = "paper", title = "Prompt Injection attacks against LLMs", url = "https://arxiv.org/abs/2302.12173" },
+]
+
+challenge = """
+Build a tool-using agent with sandboxed commands, read-only file access by default,
+secret scrubbing, per-tool permissions, prompt-injection defenses, audit logging,
+and a human confirmation step for irreversible actions. Run a scripted adversarial
+suite that attempts instruction hijacking, secret exfiltration, unsafe tool calls,
+and persistence. Document residual risks and prove safe actions still work.
+"""
+
+checkpoints = [
+  "Which trust boundaries can attacker-controlled text cross?",
+  "Why is model output not a security decision?",
+  "Which tools require confirmation, and which can remain automatic?",
+  "How do you test attacks without causing real damage?",
+  "What gets logged, and what secrets must never enter logs?",
+]
+
+mastery = [
+  "Adversarial suite covers injection, exfiltration, unsafe tools, and persistence",
+  "Safe tasks pass while attack attempts are blocked or require approval",
+  "Least privilege, rollback, auditability, and residual risks are documented",
+]

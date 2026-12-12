@@ -38,32 +38,32 @@ Content and curation.
 - [x] `hippo check <file>` card validation with friendly errors
 - [x] User deck directory merged with the built-in one
 - [x] 88 cards across all domains
-- [ ] Boss cards: 8h capstones that combine two domains
+- [x] Boss cards: 8h capstones that combine two domains
 
 **Win condition:** the deck is big enough that draws feel surprising.
 
 ## v0.4 - the TUI
 
-- [ ] `hippo tui` with ratatui (or crossterm if we stay minimal)
-- [ ] Screens: home (draw), card view (scroll), deck browser, stats
-- [ ] Vim-ish keys: `j/k`, `d` draw, `enter` start, `q` quit
-- [ ] One accent color per domain
+- [x] `hippo tui` with crossterm (hand-drawn, no ratatui)
+- [x] Screens: home (draw), card view (scroll), deck browser, stats
+- [x] Vim-ish keys: `j/k`, `d` draw, `enter` start/done, `q` quit
+- [x] One accent color per domain
 
 **Win condition:** you use the TUI by choice, not the CLI.
 
 ## v0.5 - memory
 
-- [ ] Spaced review queue for completed cards (3d -> 7d -> 21d -> 60d)
-- [ ] Review draws give reduced XP, but keep mastery from decaying
-- [ ] Notes per card, stored next to your state
-- [ ] Export: `hippo export --markdown` for your notes app
+- [x] Spaced review queue for completed cards (3d -> 7d -> 21d -> 60d)
+- [x] Review draws give reduced XP, but keep mastery from decaying
+- [x] Notes per card, stored in your state file
+- [x] Export: `hippo export --markdown` for your notes app
 
 ## v1.0 - the grimoire
 
 - [ ] 100+ curated cards
 - [x] `install.sh` like the other projects here (curl-pipeable)
 - [ ] Themeable output, config file
-- [ ] Shell completions
+- [x] Shell completions
 
 ## Open questions
 

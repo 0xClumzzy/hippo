@@ -118,6 +118,11 @@ pub struct Card {
     pub checkpoints: Vec<String>,
     #[serde(default)]
     pub mastery: Vec<String>,
+    /// An 8-hour capstone that combines `domain` with `second_domain`.
+    #[serde(default)]
+    pub boss: bool,
+    #[serde(default)]
+    pub second_domain: Option<Domain>,
 }
 
 impl Card {
@@ -135,6 +140,20 @@ impl Card {
         }
         if !(4..=8).contains(&self.hours) {
             issues.push("hours should be 4-8".to_string());
+        }
+        if self.boss {
+            if self.hours != 8 {
+                issues.push("boss cards should be 8-hour capstones".to_string());
+            }
+            match self.second_domain {
+                None => issues.push("boss cards need a second domain".to_string()),
+                Some(second_domain) if second_domain == self.domain => {
+                    issues.push("boss cards need two different domains".to_string());
+                }
+                Some(_) => {}
+            }
+        } else if self.second_domain.is_some() {
+            issues.push("second_domain is only for boss cards".to_string());
         }
         if self.title.trim().is_empty() {
             issues.push("the title is empty".to_string());
@@ -255,6 +274,21 @@ mastery = ["Passes 5 tasks"]
         card.difficulty = 1;
         card.hours = 4;
         assert_eq!(Rarity::of(&card), Rarity::Common);
+    }
+
+    #[test]
+    fn boss_cards_are_8h_capstones_across_two_domains() {
+        let mut card: Card = toml::from_str(SAMPLE).unwrap();
+        card.boss = true;
+        card.hours = 8;
+        card.second_domain = Some(Domain::Cyber);
+        assert!(card.validate().is_empty());
+
+        card.hours = 6;
+        card.second_domain = Some(Domain::Ai);
+        let issues = card.validate();
+        assert!(issues.iter().any(|issue| issue.contains("8-hour")));
+        assert!(issues.iter().any(|issue| issue.contains("two different domains")));
     }
 
     #[test]

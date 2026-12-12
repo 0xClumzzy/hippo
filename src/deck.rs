@@ -70,6 +70,7 @@ const BUILTIN: &[(&str, &str)] = &[
     ("ai/agent-memory", include_str!("../deck/ai/agent-memory.toml")),
     ("ai/context-engineering", include_str!("../deck/ai/context-engineering.toml")),
     ("ai/guardrails", include_str!("../deck/ai/guardrails.toml")),
+    ("ai/security-agent-boss", include_str!("../deck/ai/security-agent-boss.toml")),
     ("cyber/incident-response", include_str!("../deck/cyber/incident-response.toml")),
     ("cyber/network-fundamentals", include_str!("../deck/cyber/network-fundamentals.toml")),
     ("cyber/password-attacks", include_str!("../deck/cyber/password-attacks.toml")),

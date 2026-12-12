@@ -16,7 +16,7 @@ src/
   game.rs      XP, levels, streaks, achievements
   ui.rs        palette, paint/dim/gradient, heartbeat spinner
   output.rs    card rendering (CLI)
-  tui/         ratatui screens (v0.4+)
+  tui.rs       crossterm event loop + hand-drawn screens
 deck/
   ai/agent-loop.toml
   cyber/heap-exploitation-101.toml
@@ -43,6 +43,8 @@ struct Card {
     challenge: String,
     checkpoints: Vec<String>,
     mastery: Vec<String>,
+    boss: bool,                // optional 8h capstone across two domains
+    second_domain: Option<Domain>,
 }
 
 struct Resource {
@@ -97,7 +99,8 @@ status = "done"          # unseen | drawn | active | done | mastered
 draws = 2
 last_drawn = "2026-12-09"
 completed = "2026-12-11"
-next_review = "2026-12-18"
+next_review = "2026-12-14"
+review_interval_days = 3
 notes = "tool schema validation was the hard part"
 ```
 
@@ -136,6 +139,11 @@ level_xp(l)  = 100 * l^1.5                    // cumulative threshold
 
 So a 6h, difficulty-3 rare card on a 5-day streak gives
 `6*10*3*1.25*1.5 = 337 XP` - roughly a level early on, a fraction later.
+
+Review scheduling: first completion sets `next_review` three days out; good
+reviews advance `review_interval_days` 3 → 7 → 21 → 60 (then repeat 60).
+Review XP is 35% of a fresh-card payout; progress, mastery, notes, and the
+original `completed` date are not reset.
 
 Streaks: one activity per day counts. Missing a day resets to 0, and the
 `last_active` date decides whether today extends the streak or starts fresh.
@@ -201,8 +209,8 @@ Keep it lean, in the spirit of the rest of this workspace:
 
 - `serde` + `toml` - card and state parsing, non-negotiable convenience
 - `rand` - weighted draw; could be hand-rolled (`xorshift`) if we want zero-dep
-- `crossterm` - key input and alternate screen for the TUI
-- `ratatui` - only if crossterm alone makes the TUI miserable
+- `crossterm` - key input, raw mode, and alternate screen for the TUI
+- `ratatui` - not needed: the TUI renders by hand through `ui.rs`
 
 Color is hand-rolled truecolor ANSI like hug (`ui.rs`), so no color crate.
 No async runtime. No database. Files are the database.

@@ -32,6 +32,8 @@ pub struct CardState {
     pub last_drawn: Option<String>,
     pub completed: Option<String>,
     pub next_review: Option<String>,
+    #[serde(default)]
+    pub review_interval_days: u32,
     pub notes: String,
 }
 

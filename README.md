@@ -45,11 +45,13 @@ Or straight through cargo: `cargo install --path .`
 
 ## The loop
 
-1. `hippo` deals you a random card from the deck.
+1. `hippo` deals you a random card from any domain; repeat `--domain` to narrow it.
 2. You spend one or more sessions grinding it (reading, building, breaking).
 3. `hippo done <id>` marks it complete: XP, level ups, streaks, achievements.
-4. Completed cards resurface later as **review** draws, spaced out like Anki,
-   but at the concept level instead of the flashcard level.
+4. Completed cards resurface later as **review** draws on a **3d → 7d → 21d → 60d**
+   schedule. Reviews give reduced XP and don't erase progress. Add notes with
+   `hippo note <id> <text...>`; use `hippo note <id> --append <text...>` or
+   `hippo note <id> --clear`.
 
 ## A card
 
@@ -98,15 +100,53 @@ mastery = [
 | `hippo --domain ai`     | deal from one domain (repeatable)                  |
 | `hippo start <id>`      | begin a session on a card                         |
 | `hippo done <id>`       | complete it: XP, streak, achievements              |
+| `hippo note <id> [text]` | view or set per-card notes                       |
 | `hippo review`          | cards due for spaced review                       |
 | `hippo list`            | browse the deck                                   |
+| `hippo search [query]`  | search/filter by domain, status, difficulty        |
 | `hippo stats`           | level, XP, streak, domain mastery                  |
-| `hippo tui` _(v0.4)_    | full-screen terminal interface                    |
+| `hippo export --markdown` | export notes and progress as Markdown            |
+| `hippo completions <shell>` | shell completions: `bash`, `zsh`, `fish`      |
+| `hippo tui`    | full-screen terminal interface                    |
 | `hippo check <file>`    | validate a card file                              |
+
+## Search
+
+```bash
+hippo search rust ownership
+hippo search agent --domain ai --status done --difficulty 3
+```
+
+## Markdown export
+
+Output is written to stdout; redirect it to a file for your notes app:
+
+```bash
+hippo export --markdown > hippo.md
+```
+
+## Shell completions
+
+```bash
+# bash
+hippo completions bash > ~/.local/share/bash-completion/completions/hippo
+# zsh
+hippo completions zsh > "${fpath[1]}/_hippo"
+# fish
+hippo completions fish > ~/.config/fish/completions/hippo.fish
+```
+
+## Boss cards
+
+Boss cards are optional **8-hour capstones** that combine two domains. Set
+`boss = true`, `hours = 8`, and `second_domain = "cyber"` (or another domain
+different from `domain`) in a card. The bundled `ai-security-agent-boss` card
+combines `ai` + `cyber`. Find capstones with `hippo search boss`.
 
 ## Status
 
-alive: `hippo`, `start`, `done`, `review`, `list`, `stats`, `check`.
+alive: `hippo`, `start`, `done`, `note`, `review`, `list`, `search`, `stats`,
+`export`, `completions`, `check`.
 Build with `cargo build --release`, then run `./target/release/hippo`.
 See [ROADMAP.md](ROADMAP.md) for what's next and [docs/DESIGN.md](docs/DESIGN.md)
 for the internals.

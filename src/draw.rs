@@ -85,6 +85,8 @@ mod tests {
             challenge: String::new(),
             checkpoints: Vec::new(),
             mastery: Vec::new(),
+            boss: false,
+            second_domain: None,
         }
     }
 
@@ -124,6 +126,26 @@ mod tests {
             let picked = pick(&deck, &state, &[], &mut rng).unwrap();
             assert_eq!(picked.id, "ai-two");
         }
+    }
+
+    #[test]
+    fn no_domain_filter_draws_from_any_domain() {
+        let deck = Deck {
+            cards: vec![card("ai-one", Domain::Ai), card("cyber-one", Domain::Cyber)],
+        };
+        let state = State::default();
+        let mut picked_domains = Vec::new();
+
+        for seed in 0..32 {
+            let mut rng = Rng::seeded(seed);
+            let picked = pick(&deck, &state, &[], &mut rng).unwrap();
+            if !picked_domains.contains(&picked.domain) {
+                picked_domains.push(picked.domain);
+            }
+        }
+
+        assert!(picked_domains.contains(&Domain::Ai));
+        assert!(picked_domains.contains(&Domain::Cyber));
     }
 
     #[test]
